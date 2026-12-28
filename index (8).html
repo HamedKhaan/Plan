@@ -1,0 +1,1772 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>داشبورد و چک‌لیست روزانه فاز اول علوم پایه (۳۵ روز طلایی)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f7f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #0f766e;
+      --primary-hover: #115e59;
+      --primary-soft: #ccfbf1;
+      --primary-text: #0f766e;
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --warning: #b45309;
+      --warning-soft: #fef3c7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --purple: #6d28d9;
+      --purple-soft: #ede9fe;
+      --pink: #be185d;
+      --pink-soft: #fce7f3;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #14b8a6;
+      --primary-hover: #2dd4bf;
+      --primary-soft: rgba(20, 184, 166, 0.16);
+      --primary-text: #5eead4;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.16);
+      --success: #4ade80;
+      --success-soft: rgba(74, 222, 128, 0.15);
+      --warning: #fbbf24;
+      --warning-soft: rgba(251, 191, 36, 0.15);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.16);
+      --purple: #c4b5fd;
+      --purple-soft: rgba(167, 139, 250, 0.16);
+      --pink: #f472b6;
+      --pink-soft: rgba(244, 114, 182, 0.16);
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Vazirmatn', 'B Nazanin', Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      transition: background 0.25s ease, color 0.25s ease;
+      padding-bottom: 64px;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 55%, #1e40af 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 26px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .hero h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .hero p {
+      font-size: 0.92rem;
+      opacity: 0.92;
+      max-width: 680px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(6px);
+    }
+
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary-text);
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: transparent;
+    }
+
+    .btn-danger:hover {
+      filter: brightness(0.95);
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.78rem;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .stat-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .stat-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .progress-track {
+      height: 9px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #0d9488, #2563eb);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Subject progress strip */
+    .subject-bars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .subj-mini {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 14px;
+    }
+
+    .subj-mini-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    /* Spaced Repetition Radar */
+    .radar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-right: 5px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .radar-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .radar-title {
+      font-size: 1rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .radar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .radar-pills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .radar-pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+    }
+
+    .radar-pill strong {
+      display: block;
+      color: var(--primary-text);
+      margin-bottom: 3px;
+    }
+
+    /* Navigation Tabs & Filters */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .week-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    input[type="text"], input[type="number"], input[type="time"], select, textarea {
+      font-family: inherit;
+      font-size: 0.86rem;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+    }
+
+    /* Day Cards */
+    .days-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .day-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .day-card.active-day {
+      border: 2px solid var(--primary);
+    }
+
+    .day-card.friday-card {
+      border-right: 5px solid var(--warning);
+    }
+
+    .day-card.completed-day {
+      border-right: 5px solid var(--success);
+    }
+
+    .day-head {
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .day-head-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .day-num-badge {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .friday-card .day-num-badge {
+      background: var(--warning);
+    }
+
+    .day-title {
+      font-weight: 800;
+      font-size: 0.98rem;
+    }
+
+    .day-summary {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .day-head-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .day-pct {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .day-body {
+      padding: 16px 18px;
+    }
+
+    .day-body.collapsed {
+      display: none;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 11px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      margin-bottom: 9px;
+      background: var(--surface);
+      transition: all 0.2s;
+    }
+
+    .task-item:hover {
+      border-color: var(--primary);
+    }
+
+    .task-item.done {
+      background: var(--surface-2);
+      opacity: 0.72;
+    }
+
+    .task-item.done .task-text {
+      text-decoration: line-through;
+    }
+
+    .task-checkbox {
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .task-content {
+      flex: 1;
+    }
+
+    .task-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .badge-anatomy { background: var(--danger-soft); color: var(--danger); }
+    .badge-histology { background: var(--pink-soft); color: var(--pink); }
+    .badge-embryology { background: var(--purple-soft); color: var(--purple); }
+    .badge-physiology { background: var(--accent-soft); color: var(--accent); }
+    .badge-biochemistry { background: var(--primary-soft); color: var(--primary-text); }
+    .badge-review { background: var(--warning-soft); color: var(--warning); }
+    .badge-exam { background: #fee2e2; color: #991b1b; }
+    .badge-rest { background: var(--success-soft); color: var(--success); }
+
+    .block-time {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .task-text {
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .day-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .day-note-wrap {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .day-note-wrap input {
+      width: 100%;
+    }
+
+    .status-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .status-pill.selected-good { background: var(--success-soft); color: var(--success); border-color: var(--success); }
+    .status-pill.selected-review { background: var(--warning-soft); color: var(--warning); border-color: var(--warning); }
+    .status-pill.selected-behind { background: var(--danger-soft); color: var(--danger); border-color: var(--danger); }
+
+    /* Interactive Daily Generator Section */
+    .planner-section {
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: 20px;
+      padding: 24px 22px;
+      box-shadow: var(--shadow);
+      margin-top: 28px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary-text);
+    }
+
+    .section-header p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .planner-config {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+      background: var(--surface-2);
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-group label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .topic-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .topic-row {
+      display: grid;
+      grid-template-columns: 125px 1.8fr 85px 85px 95px 115px 40px;
+      gap: 8px;
+      align-items: center;
+      background: var(--surface-2);
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .topic-row-header {
+      display: grid;
+      grid-template-columns: 125px 1.8fr 85px 85px 95px 115px 40px;
+      gap: 8px;
+      padding: 0 10px 4px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .planner-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    /* Generated Output Box */
+    .output-box {
+      display: none;
+      margin-top: 20px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .output-box.visible {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .capacity-banner {
+      padding: 12px 15px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .capacity-ok { background: var(--success-soft); color: var(--success); border: 1px solid var(--success); }
+    .capacity-tight { background: var(--warning-soft); color: var(--warning); border: 1px solid var(--warning); }
+    .capacity-over { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger); }
+
+    .timeline-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .timeline-slot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 11px 14px;
+    }
+
+    .timeline-slot.slot-break {
+      border-right-color: var(--text-muted);
+      background: transparent;
+      border-style: dashed;
+      padding: 7px 14px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .slot-time {
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: var(--primary-text);
+      min-width: 105px;
+    }
+
+    .slot-details {
+      flex: 1;
+      font-size: 0.88rem;
+    }
+
+    .sr-dates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+
+    .sr-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+    }
+
+    .sr-card span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .sr-card strong {
+      color: var(--primary-text);
+      font-size: 0.9rem;
+    }
+
+    .output-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .archive-list {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .archive-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-top: 8px;
+      font-size: 0.84rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      background: #0f172a;
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transform: translateY(15px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 9999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 860px) {
+      .topic-row-header { display: none; }
+      .topic-row {
+        grid-template-columns: 1fr 1fr;
+      }
+      .topic-row .col-span-2 {
+        grid-column: span 2;
+      }
+    }
+
+    @media print {
+      .hero-actions, .toolbar, .days-list, .radar-card, .stats-grid, .subject-bars, .planner-config, .topic-rows, .topic-row-header, .planner-actions, .output-toolbar, .archive-list {
+        display: none !important;
+      }
+      body { background: #fff; color: #000; padding: 0; }
+      .planner-section { border: none; box-shadow: none; padding: 0; margin: 0; }
+      .output-box { display: block !important; border: none; background: #fff; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Hero Header -->
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>چک‌لیست و داشبورد روزانه فاز اول علوم پایه (۳۵ روز طلایی)</h1>
+          <p>پوشش دقیق ۱٬۲۵۵ صفحه درسنامه سیب سبز + ۵۳۷ صفحه پروگنوز فرد + فیلم‌های منتخب روی دور ۲x برای علوم تشریح، فیزیولوژی و بیوشیمی — ذخیره‌سازی خودکار در مرورگر</p>
+        </div>
+        <div class="hero-actions">
+          <button class="btn btn-glass" onclick="toggleTheme()" id="themeBtn">🌙 حالت شب</button>
+          <button class="btn btn-glass" onclick="jumpToPlanner()">✨ برنامه‌ساز امروز</button>
+          <button class="btn btn-glass" onclick="exportBackup()">💾 خروجی بکاپ</button>
+          <label class="btn btn-glass" style="cursor:pointer;">
+            📂 بازیابی بکاپ
+            <input type="file" accept=".json" onchange="importBackup(event)" style="display:none;" />
+          </label>
+          <button class="btn btn-glass" onclick="resetAll()">🔄 ریست</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Overall Stats -->
+    <section class="stats-grid">
+      <div class="card">
+        <div class="stat-label"><span>پیشرفت کل فاز اول</span><span id="overallPctBadge">۰٪</span></div>
+        <div class="stat-value" id="overallTasksStat">۰ از ۱۷۰</div>
+        <div class="stat-sub">تعداد بلوک‌های تیک‌خورده در ۳۵ روز</div>
+        <div class="progress-track"><div class="progress-fill" id="overallBar" style="width:0%"></div></div>
+      </div>
+      <div class="card">
+        <div class="stat-label"><span>صفحات درسنامه سیب سبز</span><span id="pagesPctBadge">۰٪</span></div>
+        <div class="stat-value" id="pagesStat">۰ از ۱٬۲۵۵</div>
+        <div class="stat-sub">مجموع ۵ زیرمجموعه اصلی</div>
+        <div class="progress-track"><div class="progress-fill" id="pagesBar" style="width:0%"></div></div>
+      </div>
+      <div class="card">
+        <div class="stat-label"><span>پروگنوز فرد (فاز ۱)</span><span id="progPctBadge">۰٪</span></div>
+        <div class="stat-value" id="progStat">۰ از ۵۳۷</div>
+        <div class="stat-sub">۵۰٪ تست‌های آموزشی (زوج‌ها ← فاز ۲)</div>
+        <div class="progress-track"><div class="progress-fill" id="progBar" style="width:0%"></div></div>
+      </div>
+      <div class="card">
+        <div class="stat-label"><span>روزهای تکمیل‌شده</span><span id="daysDoneBadge">۰ از ۳۵</span></div>
+        <div class="stat-value" id="remainingExamDays">۷۴ روز تا آزمون</div>
+        <div class="stat-sub" id="activeDayText">روز فعال فعلی: روز ۱</div>
+        <div class="progress-track"><div class="progress-fill" id="daysBar" style="width:0%"></div></div>
+      </div>
+    </section>
+
+    <!-- Subject Progress Strip -->
+    <section class="subject-bars" id="subjectBars"></section>
+
+    <!-- Spaced Repetition Radar -->
+    <section class="radar-card">
+      <div class="radar-header">
+        <div class="radar-title">🧠 رادار مرور فاصله‌دار (چرخه ۱–۳–۷–۲۱)</div>
+        <div class="radar-controls">
+          <label for="currentDaySelect" style="font-size:0.82rem; font-weight:700; color:var(--text-muted);">امروز در کدام روز برنامه هستید؟</label>
+          <select id="currentDaySelect" onchange="changeActiveDay(this.value)"></select>
+          <button class="btn btn-primary btn-sm" onclick="scrollToActiveDay()">🎯 برو به امروز</button>
+          <button class="btn btn-outline btn-sm" onclick="loadDayToPlanner(state.activeDay)">⚡ ارسال امروز به برنامه‌ساز</button>
+        </div>
+      </div>
+      <div class="radar-pills" id="radarPills"></div>
+    </section>
+
+    <!-- Week Tabs & Filter Bar -->
+    <section class="toolbar">
+      <div class="week-tabs" id="weekTabs">
+        <button class="tab-btn active" onclick="setWeekFilter(1, this)">هفته ۱ (۱–۷)</button>
+        <button class="tab-btn" onclick="setWeekFilter(2, this)">هفته ۲ (۸–۱۴)</button>
+        <button class="tab-btn" onclick="setWeekFilter(3, this)">هفته ۳ (۱۵–۲۱)</button>
+        <button class="tab-btn" onclick="setWeekFilter(4, this)">هفته ۴ (۲۲–۲۸)</button>
+        <button class="tab-btn" onclick="setWeekFilter(5, this)">هفته ۵ (۲۹–۳۵)</button>
+        <button class="tab-btn" onclick="setWeekFilter(0, this)">همه ۳۵ روز</button>
+      </div>
+      <div class="filters">
+        <select id="statusFilter" onchange="renderDays()">
+          <option value="all">همه وضعیت‌ها</option>
+          <option value="pending">فقط انجام‌نشده‌ها</option>
+          <option value="done">فقط تکمیل‌شده‌ها</option>
+          <option value="needs_review">نیاز به مرور / عقب‌افتاده</option>
+        </select>
+        <input type="text" id="searchInput" placeholder="جستجو در مباحث (مثلاً قند، اندام، جلد ۲)..." oninput="renderDays()" />
+      </div>
+    </section>
+
+    <!-- 35-Day Checklist Container -->
+    <main class="days-list" id="daysList"></main>
+
+    <!-- Interactive Daily Study Planner & Output Generator -->
+    <section class="planner-section" id="interactivePlanner">
+      <div class="section-header">
+        <div>
+          <h2>✨ بخش تعاملی: مهندس برنامه و خروجی‌ساز روزانه</h2>
+          <p>هر روز مباحث، صفحات درسنامه، تست و زمان فیلم‌های مدنظرتان را وارد کنید تا برنامه ساعت‌به‌ساعت، تحلیل ظرفیت، تاریخ مرور ۱-۳-۷-۲۱ و پرامپت مطالعه اختصاصی بگیرید.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" onclick="loadDayToPlanner(state.activeDay)">📥 بارگذاری خودکار مباحث امروز (روز <span id="plannerDayLabel">۱</span>)</button>
+          <button class="btn btn-outline btn-sm" onclick="clearPlannerRows()">🧹 پاک کردن فرم</button>
+        </div>
+      </div>
+
+      <div class="planner-config">
+        <div class="field-group">
+          <label>عنوان / تاریخ برنامه امروز</label>
+          <input type="text" id="planTitle" />
+        </div>
+        <div class="field-group">
+          <label>ساعت شروع مطالعه</label>
+          <input type="time" id="planStartTime" value="08:00" />
+        </div>
+        <div class="field-group">
+          <label>سقف ساعت مطالعه مفید امروز</label>
+          <input type="number" id="planMaxHours" value="7.5" min="1" max="14" step="0.5" />
+        </div>
+        <div class="field-group">
+          <label>الگوی استراحت بین بلوک‌ها</label>
+          <select id="planBreakStyle">
+            <option value="15">استاندارد (۱۵ دقیقه استراحت بین بلوک‌ها)</option>
+            <option value="10">فشرده (۱۰ دقیقه استراحت)</option>
+            <option value="20">ملایم (۲۰ دقیقه استراحت)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label>قفل حافظه شبانه (۴۵ دقیقه مرور)</label>
+          <select id="planIncludeNightLock">
+            <option value="yes">بله، خودکار اضافه شود</option>
+            <option value="no">خیر، فقط مباحث واردشده</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="topic-row-header">
+        <div>درس</div>
+        <div>عنوان دقیق مبحث امروز</div>
+        <div>ص درسنامه</div>
+        <div>ص پروگنوز</div>
+        <div>فیلم خام (دقه)</div>
+        <div>سختی / زمان‌بندی</div>
+        <div></div>
+      </div>
+      <div class="topic-rows" id="topicRows"></div>
+
+      <div class="planner-actions">
+        <button class="btn btn-outline" onclick="addTopicRow()">➕ افزودن مبحث جدید</button>
+        <button class="btn btn-primary" onclick="generateDailyOutput()">🚀 تولید برنامه و خروجی هوشمند امروز</button>
+      </div>
+
+      <!-- Generated Output -->
+      <div class="output-box" id="outputBox">
+        <div id="capacityBanner" class="capacity-banner"></div>
+
+        <h3 style="font-size:1rem; font-weight:800; margin-bottom:10px;">🗓️ زمان‌بندی بلوکی و چک‌لیست اجرایی امروز</h3>
+        <div class="timeline-grid" id="outputTimeline"></div>
+
+        <h3 style="font-size:0.96rem; font-weight:800; margin-top:16px;">🔁 تقویم مرور فاصله‌دار اختصاصی مباحث امروز (چرخه ۱–۳–۷–۲۱)</h3>
+        <div class="sr-dates-grid" id="outputSrDates"></div>
+
+        <div class="output-toolbar">
+          <button class="btn btn-primary btn-sm" onclick="copyTextReport()">📋 کپی گزارش متنی تمیز</button>
+          <button class="btn btn-outline btn-sm" onclick="copyAiPrompt()">🤖 کپی پرامپت مطالعه برای AI</button>
+          <button class="btn btn-outline btn-sm" onclick="saveCurrentPlanToArchive()">💾 ذخیره در آرشیو روزانه</button>
+          <button class="btn btn-outline btn-sm" onclick="window.print()">🖨️ چاپ / ذخیره PDF</button>
+        </div>
+      </div>
+
+      <!-- Archive of Saved Daily Plans -->
+      <div class="archive-list" id="archiveSection">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h3 style="font-size:0.95rem; font-weight:800;">📚 آرشیو خروجی‌های روزانه ذخیره‌شده</h3>
+          <span style="font-size:0.78rem; color:var(--text-muted);" id="archiveCount">۰ مورد</span>
+        </div>
+        <div id="archiveItems"></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const SCHEDULE = [{"day": 1, "week": 1, "isFriday": false, "label": "روز ۱ — روز مطالعه فعال #۱", "summary": "آناتومی (۱۳ ص) • بافت (۹ ص) • فیزیولوژی (۱۶ ص) • بیوشیمی (۷ ص)", "tasks": [{"id": "d1_t1", "block": "بلوک ۱ – بخش اول (صبح)", "subject": "آناتومی", "subjectKey": "anatomy", "title": "آناتومی سیب سبز: جلد اندام (ص ۱ تا ۱۳) (۱۳ ص) + پروگنوز فرد (۵ ص)", "shortTopic": "آناتومی جلد اندام (ص ۱ تا ۱۳)", "pages": 13, "progPages": 5, "videoMinRaw": 0, "difficulty": "heavy", "durationMin": 125}, {"id": "d1_t2", "block": "بلوک ۱ – بخش دوم (صبح)", "subject": "بافت‌شناسی", "subjectKey": "histology", "title": "بافت‌شناسی سیب سبز: ص ۱ تا ۹ (۹ ص) + پروگنوز فرد (۴ ص)", "shortTopic": "بافت‌شناسی ص ۱ تا ۹", "pages": 9, "progPages": 4, "videoMinRaw": 0, "difficulty": "medium", "durationMin": 65}, {"id": "d1_t3", "block": "بلوک ۲ (ظهر)", "subject": "فیزیولوژی", "subjectKey": "physiology", "title": "فیلم منتخب فیزیولوژی (۳۰ دقیقه واقعی روی ۲x) + سیب سبز جلد ۱ (ص ۱ تا ۱۶) (۱۶ ص) + پروگنوز فرد (۷ ص)", "shortTopic": "فیزیولوژی جلد ۱ (ص ۱ تا ۱۶)", "pages": 16, "progPages": 7, "videoMinRaw": 50, "difficulty": "heavy", "durationMin": 165}, {"id": "d1_t4", "block": "بلوک ۳ (عصر)", "subject": "بیوشیمی", "subjectKey": "biochemistry", "title": "فیلم آب (۲۵ دقیقه روی دور ۲x) + سیب سبز (ص ۱ تا ۷ — ۷ ص) + پروگنوز فرد (۴ ص)", "shortTopic": "بیوشیمی ص ۱ تا ۷", "pages": 7, "progPages": 4, "videoMinRaw": 40, "difficulty": "medium", "durationMin": 95}, {"id": "d1_t5", "block": "بلوک ۴ (شب – قفل حافظه)", "subject": "مرور فاصله‌دار", "subjectKey": "review", "title": "مرور ۲۴ ساعته تیترها و فلش‌کارت‌های دیروز + ۱۰ تست نشان‌دار (زرد و قرمز)", "shortTopic": "قفل حافظه شبانه و فلش‌کارت", "pages": 0, "progPages": 0, "videoMinRaw": 0, "difficulty": "light", "durationMin": 45}]}, {"day": 2, "week": 1, "isFriday": false, "label": "روز ۲ — روز مطالعه فعال #۲", "summary": "آناتومی (۱۳ ص) • جنین (۷ ص) • فیزیولوژی (۱۶ ص) • بیوشیمی (۷ ص)", "tasks": [{"id": "d2_t1", "block": "بلوک ۱ – بخش اول (صبح)", "subject": "آناتومی", "subjectKey": "anatomy", "title": "آناتومی سیب سبز: جلد اندام (ص ۱۴ تا ۲۶) (۱۳ ص) + پروگنوز فرد (۵ ص)", "shortTopic": "آناتومی جلد اندام (ص ۱۴ تا ۲۶)", "pages": 13, "progPages": 5, "videoMinRaw": 0, "difficulty": "heavy", "durationMin": 125}, {"id": "d2_t2", "block": "بلوک ۱ – بخش دوم (صبح)", "subject": "جنین‌شناسی", "subjectKey": "embryology", "title": "جنین‌شناسی سیب سبز: ص ۱ تا ۷ (۷ ص) + پروگنوز فرد (۳ ص)", "shortTopic": "جنین‌شناسی ص ۱ تا ۷", "pages": 7, "progPages": 3, "videoMinRaw": 0, "difficulty": "medium", "durationMin": 55}, {"id": "d2_t3", "block": "بلوک ۲ (ظهر)", "subject": "فیزیولوژی", "subjectKey": "physiology", "title": "فیلم منتخب فیزیولوژی (۳۰ دقیقه واقعی روی ۲x) + سیب سبز جلد ۱ (ص ۱۷ تا ۳۲) (۱۶ ص) + پروگنوز فرد (۷ ص)", "shortTopic": "فیزیولوژی جلد ۱ (ص ۱۷ تا ۳۲)", "pages": 16, "progPages": 7, "videoMinRaw": 50, "difficulty": "heavy", "durationMin": 165}, {"id": "d2_t4", "block": "بلوک ۳ (عصر)", "subject": "بیوشیمی", "subjectKey": "biochemistry", "title": "فیلم آنزیم (۳۵ دقیقه روی دور ۲x) + سیب سبز (ص ۸ تا ۱۴ — ۷ ص) + پروگنوز فرد (۴ ص)", "shortTopic": "بیوشیمی ص ۸ تا ۱۴", "pages": 7, "progPages": 4, "videoMinRaw": 60, "difficulty": "medium", "durationMin": 95}, {"id": "d2_t5", "block": "بلوک ۴ (شب – قفل حافظه)", "subject": "مرور فاصله‌دار", "subjectKey": "review", "title": "مرور ۲۴ ساعته تیترها و فلش‌کارت‌های دیروز + ۱۰ تست نشان‌دار (زرد و قرمز)", "shortTopic": "قفل حافظه شبانه و فلش‌کارت", "pages": 0, "progPages": 0, "videoMinRaw": 0, "difficulty": "light", "durationMin": 45}]}, {"day": 3, "week": 1, "isFriday": false, "label": "روز ۳ — روز مطالعه فعال #۳", "summary": "آناتومی (۱۳ ص) • بافت (۹ ص) • فیزیولوژی (۱۶ ص) • بیوشیمی (۷ ص)", "tasks": [{"id": "d3_t1", "block": "بلوک ۱ – بخش اول (صبح)", "subject": "آناتومی", "subjectKey": "anatomy", "title": "آناتومی سیب سبز: جلد اندام (ص ۲۷ تا ۳۹) (۱۳ ص) + پروگنوز فرد (۵ ص)", "shortTopic": "آناتومی جلد اندام (ص ۲۷ تا ۳۹)", "pages": 13, "progPages": 5, "videoMinRaw": 0, "difficulty": "heavy", "durationMin": 125}, {"id": "d3_t2", "block": "بلوک ۱ – بخش دوم (صبح)", "subject": "بافت‌شناسی", "subjectKey": "histology", "title": "بافت‌شناسی سیب سبز: ص ۱۰ تا ۱۸ (۹ ص) + پروگنوز فرد (۴ ص)", "shortTopic": "بافت‌شناسی ص ۱۰ تا ۱۸", "pages": 9, "progPages": 4, "videoMinRaw": 0, "difficulty": "medium", "durationMin": 65}, {"id": "d3_t3", "block": "بلوک ۲ (ظهر)", "subject": "فیزیولوژی", "subjectKey": "physiology", "title": "فیلم منتخب فیزیولوژی (۳۰ دقیقه واقعی روی ۲x) + سیب سبز جلد ۱ (ص ۳۳ تا ۴۸) (۱۶ ص) + پروگنوز فرد (۷ ص)", "shortTopic": "فیزیولوژی جلد ۱ (ص ۳۳ تا ۴۸)", "pages": 16, "progPages": 7, "videoMinRaw": 50, "difficulty": "heavy", "durationMin": 165}, {"id": "d3_t4", "block": "بلوک ۳ (عصر)", "subject": "بیوشیمی", "subjectKey": "biochemistry", "title": "فیلم پروتئین – بخش ۱ (۳۵ دقیقه روی دور ۲x) + سیب سبز (ص ۱۵ تا ۲۱ — ۷ ص) + پروگنوز فرد (۴ ص)", "shortTopic": "بیوشیمی ص ۱۵ تا ۲۱", "pages": 7, "progPages": 4, "videoMinRaw": 60, "difficulty": "medium", "durationMin": 95}, {"id": "d3_t5", "block": "بلوک ۴ (شب – قفل حافظه)", "subject": "مرور فاصله‌دار", "subjectKey": "review", "title": "مرور ۲۴ ساعته تیترها و فلش‌کارت‌های دیروز + ۱۰ تست نشان‌دار (زرد و قرمز)", "shortTopic": "قفل حافظه شبانه و فلش‌کارت", "pages": 0, "progPages": 0, "videoMinRaw": 0, "difficulty": "light", "durationMin": 45}]}, {"day": 4, "week": 1, "isFriday": false, "label": "روز ۴ — روز مطالعه فعال #۴", "summary": "آناتومی (۱۳ ص) • جنین (۷ ص) • فیزیولوژی (۱۶ ص) • بیوشیمی (۷ ص)", "tasks": [{"id": "d4_t1", "block": "بلوک ۱ – بخش اول (صبح)", "subject": "آناتومی", "subjectKey": "anatomy", "title": "آناتومی سیب سبز: جلد اندام (ص ۴۰ تا ۵۲) (۱۳ ص) + پروگنوز فرد (۵ ص)", "shortTopic": "آناتومی جلد اندام (ص ۴۰ تا ۵۲)", "pages": 13, "progPages": 5, "videoMinRaw": 0, "difficulty": "heavy", "durationMin": 125}, {"id": "d4_t2", "block": "بلوک ۱ – بخش دوم (صبح)", "subject": "جنین‌شناسی", "subjectKey": "embryology", "title": "جنین‌شناسی سیب سبز: ص ۸ تا ۱۴ (۷ ص) + پروگنوز فرد (۳ ص)", "shortTopic": "جنین‌شناسی ص ۸ تا ۱۴", "pages": 7, "progPages": 3, "videoMinRaw": 0, "difficulty": "medium", "durationMin": 55}, {"id": "d4_t3", "block": "بلوک ۲ (ظهر)", "subject": "فیزیولوژی", "subjectKey": "physiology", "title": "فیلم منتخب فیزیولوژی (۳۰ دقیقه واقعی روی ۲x) + سیب سبز جلد ۱ (ص ۴۹ تا ۶۴) (۱۶ ص) + پروگنوز فرد (۷ ص)", "shortTopic": "فیزیولوژی جلد ۱ (ص ۴۹ تا ۶۴)", "pages": 16, "progPages": 7, "videoMinRaw": 50, "difficulty": "heavy", "durationMin": 165}, {"id": "d4_t4", "block": "بلوک ۳ (عصر)", "subject": "بیوشیمی", "subjectKey": "biochemistry", "title": "فیلم پروتئین – بخش ۲ (۳۵ دقیقه روی دور ۲x) + سیب سبز (ص ۲۲ تا ۲۸ — ۷ ص) + پروگنوز فرد (۴ ص)", "shortTopic": "بیوشیمی ص ۲۲ تا ۲۸", "pages": 7, "progPages": 4, "videoMinRaw": 60, "difficulty": "medium", "durationMin": 95}, {"id": "d4_t5", "block": "بلوک ۴ (شب – قفل حافظه)", "subject": "مرور فاصله‌دار", "subjectKey": "review", "title": "مرور ۲۴ ساعته تیترها و فلش‌کارت‌های دیروز + ۱۰ تست نشان‌دار (زرد و قرمز)", "shortTopic": "قفل حافظه شبانه و فلش‌کارت", "pages": 0, "progPages": 0, "videoMinRaw": 0, "difficulty": "light", "durationMin": 45}]}, {"day": 5, "week": 1, "isFriday": false, "label": "روز ۵ — روز مطالعه فعال #۵", "summary": "آناتومی (۱۳ ص) • بافت (۹ ص) • فیزیولوژی (۱۶ ص) • بیوشیمی (۷ ص)", "tasks": [{"id": "d5_t1", "block": "بلوک ۱ – بخش اول (صبح)", "subject": "آناتومی", "subjectKey": "anatomy", "title": "آناتومی سیب سبز: جلد اندام (ص ۵۳ تا ۶۵) (۱۳ ص) + پروگنوز فرد (۵ ص)", "shortTopic": "آناتومی جلد اندام (ص ۵۳ تا ۶۵)", "pages": 13, "progPages": 5, "videoMinRaw": 0, "difficulty": "heavy", "durationMin": 125}, {"id": "d5_t2", "block": "بلوک ۱ – بخش دوم (صبح)", "subject": "بافت‌شناسی", "subjectKey": "histology", "title": "بافت‌شناسی سیب سبز: ص ۱۹ تا ۲۷ (۹ ص) + پروگنوز فرد (۴ ص)", "shortTopic": "بافت‌شناسی ص ۱۹ تا ۲۷", "pages": 9, "progPages": 4, "videoMinRaw": 0, "difficulty": "medium", "durationMin": 65}, {"id": "d5_t3", "block": "بلوک ۲ (ظهر)", "subject": "فیزیولوژی", "subjectKey": "physiology", "title": "فیلم منتخب فیزیولوژی (۳۰ دقیقه واقعی روی ۲x) + سیب سبز جلد ۱ (ص ۶۵ تا ۸۰) (۱۶ ص) + پروگنوز فرد (۷ ص)", "shortTopic": "فیزیولوژی جلد ۱ (ص ۶۵ تا ۸۰)", "pages": 16, "progPages": 7, "videoMinRaw": 50, "difficulty": "heavy", "durationMin": 165}, {"id": "d5_t4", "block": "بلوک ۳ (عصر)", "subject": "بیوشیمی", "subjectKey": "biochemistry", "title": "فیلم پروتئین – بخش ۳ (۳۰ دقیقه روی دور ۲x) + سیب سبز (ص ۲۹ تا ۳۵ — ۷ ص) + پروگنوز فرد (۴ ص)", "shortTopic": "بیوشیمی ص ۲۹ تا ۳۵", "pages": 7, "progPages": 4, "videoMinRaw": 55, "difficulty": "medium", "durationMin": 95}, {"id": "d5_t5", "block": "بلوک ۴ (شب – قفل حافظه)", "subject": "مرور فاصله‌دار", "subjectKey": "review", "title": "مرور ۲۴ ساعته تیترها و فلش‌کارت‌های دیروز + ۱۰ تست نشان‌دار (زرد و قرمز)", "shortTopic": "قفل حافظه شبانه و فلش‌کارت", "pages": 0, "progPages": 0, "videoMinRaw": 0, "difficulty": "light", "durationMin": 45}]}, {"day": 6, "week": 1, "isFriday": false, "label": "روز ۶ — روز مطالعه فعال #۶", "summary": "آناتومی (۱۳ ص) • جنین (۷ ص) • فیزیولوژی (۱۵ ص) • بیوشیمی (۷ ص)", "tasks": [{"id": "d6_t1", "block": "بلوک ۱ – بخش اول (صبح)", "subject": "آناتومی", "subjectKey": "anatomy", "title": "آناتومی سیب سبز: جلد اندام (ص ۶۶ تا ۷۸) (۱۳ ص) + پروگنوز فرد (۵ ص)", "shortTopic": "آناتومی جلد اندام (ص ۶۶ تا ۷۸)", "pages": 13, "progPages": 5, "videoMinRaw": 0, "difficulty": "heavy", "durationMin": 125}, {"id": "d6_t2", "block": "بلوک ۱ – بخش دوم (صبح)", "subject": "جنین‌شناسی", "subjectKey": "embryology", "title": "جنین‌شناسی سیب سبز: ص ۱۵ تا ۲۱ (۷ ص) + پروگنوز فرد (۳ ص)", "shortTopic": "جنین‌شناسی ص ۱۵ تا ۲۱", "pages": 7, "progPages": 3, "videoMinRaw": 0, "difficulty": "medium", "durationMin": 55}, {"id": "d6_t3", "block": "بلوک ۲ (ظهر)", "subject": "فیزیولوژی", "subjectKey": "physiology", "title": "فیلم منتخب فیزیولوژی (۳۰ دقیقه واقعی روی ۲x) + سیب سبز جلد ۱ (ص ۸۱ تا ۹۵) (۱۵ ص) + پروگنوز فرد (۷ ص)", "shortTopic": "فیزیولوژی جلد ۱ (ص ۸۱ تا ۹۵)", "pages": 15, "progPages": 7, "videoMinRaw": 50, "difficulty": "heavy", "durationMin": 165}, {"id": "d6_t4", "block": "بلوک ۳ (عصر)", "subject": "بیوشیمی", "subjectKey": "biochemistry", "title": "فیلم پروتئین – بخش ۴ و جمع‌بندی (۳۰ دقیقه روی دور ۲x) + سیب سبز (ص ۳۶ تا ۴۲ — ۷ ص) + پروگنوز فرد (۴ ص)", "shortTopic": "بیوشیمی ص ۳۶ تا ۴۲", "pages": 7, "progPages": 4, "videoMinRaw": 50, "difficulty": "medium", "durationMin": 95}, {"id": "d6_t5", "block": "بلوک ۴ (شب – قفل حافظه)", "subject": "مرور فاصله‌دار", "subjectKey": "review", "title": "مرور ۲۴ ساعته تیترها و فلش‌کارت‌های دیروز + ۱۰ تست نشان‌دار (زرد و قرمز)", "shortTopic": "قفل حافظه شبانه و فلش‌کارت", "pages": 0, "progPages": 0, "videoMinRaw": 0, "difficulty": "light", "durationMin": 45}]}, {"day": 7, "week": 1, "isFriday": true, "label": "جمعه هفته ۱ — جبرانی، مرور تجمیعی و آزمونک ۶۰ تستی", "summary": "پوشش اندام، مبانی بافت، جنین عمومی، ابتدای فیزیو جلد ۱، آب/آنزیم/پروتئین", "tasks": [{"id": "d7_t1", "block": "بلوک ۱ (صبح – ۲ ساعت)", "subject": "جبرانی", "subjectKey": "review", "title": "تکمیل عقب‌افتادگی‌های احتمالی هفته (صفحات درسنامه یا تست‌های باقی‌مانده)", "shortTopic": "جبران عقب‌افتادگی‌های هفته", "pages": 0, "progPages": 0, "videoMinRaw": 0, "difficulty": "medium", "durationMin": 120}, {"id": "d7_t2", "block": "بلوک ۲ (قبل از ظهر – ۱ ساعت)", "subject": "مرور هفتگی", "subjectKey": "review", "title": "تورق سریع هایلایت‌ها، فلش‌کارت‌ها و تست‌های قرمز و زرد این هفته", "shortTopic": "مرور تجمیعی هفته ۱", "pages": 0, "progPages": 0, "videoMinRaw": 0, "difficulty": "light", "durationMin": 60}, {"id": "d7_t3", "block": "بلوک ۳ (ظهر – ۱.۵ تا ۲ ساعت)", "subject": "آزمونک", "subjectKey": "exam", "title": "آزمونک ۶۰ تستی زمان‌دار از مباحث هفته ۱ + تحلیل پاسخ‌نامه", "shortTopic": "آزمونک ۶۰ تستی هفته ۱", "pages": 0, "progPages": 0, "videoMinRaw": 0, "difficulty": "heavy", "durationMin": 75}, {"id": "d7_t4", "block": "عصر جمعه", "subject": "استراحت", "subjectKey": "rest", "title": "استراحت مطلق، ریکاوری ذهنی و دوری از کتاب برای شارژ کامل هفته بعد", "shortTopic": "استراحت و ریکاوری", "pages": 0, "progPages": 0, "videoMinRaw": 0, "difficulty": "light", "durationMin": 0}]}, {"day": 8, "week": 2, "isFriday": false, "label": "روز ۸ — روز مطالعه فعال #۷", "summary": "آناتومی (۱۳ ص) • بافت (۹ ص) • فیزیولوژی (۱۵ ص) • بیوشیمی (۷ ص)", "tasks": [{"id": "d8_t1", "block": "بلوک ۱ – بخش اول (صبح)", "subject": "آناتومی", "subjectKey": "anatomy", "title": "آناتومی سیب سبز: جلد اندام (ص ۷۹ تا ۹۱) (۱۳ ص) + پروگنوز فرد (۵ ص)", "shortTopic": "آناتومی جلد اندام (ص ۷۹ تا ۹۱)", "pages": 13, "progPages": 5, "videoMinRaw": 0, "difficulty": "heavy", "durationMin": 125}, {"id": "d8_t2", "block": "بلوک ۱ – بخش دوم (صبح)", "subject": "بافت‌شناسی", "subjectKey": "histology", "title": "بافت‌شناسی سیب سبز: ص ۲۸ تا ۳۶ (۹ ص) + پروگنوز فرد (۴ ص)", "shortTopic": "بافت‌شناسی ص ۲۸ تا ۳۶", "pages": 9, "progPages": 4, "videoMinRaw": 0, "difficulty": "medium", "durationMin": 65}, {"id": "d8_t3", "block": "بلوک ۲ (ظهر)", "subject": "فیزیولوژی", "subjectKey": "physiology", "title": "فیلم منتخب فیزیولوژی (۳۰ دقیقه واقعی روی ۲x) + سیب سبز جلد ۱ (ص ۹۶ تا ۱۱۰) (۱۵ ص) + پروگنوز فرد (۷ ص)", "shortTopic": "فیزیولوژی جلد ۱ (ص ۹۶ تا ۱۱۰)", "pages": 15, "progPages": 7, "videoMinRaw": 50, "difficulty": "heavy", "durationMin": 165}, {"id": "d8_t4", "block": "بلوک ۳ (عصر)", "subject": "بیوشیمی", "subjectKey": "biochemistry", "title": "فیلم قند – بخش ۱ (۴۰ دقیقه روی دور ۲x) + سیب سبز (ص ۴۳ تا ۴۹ — ۷ ص) + پروگنوز فرد (۴ ص)", "shortTopic": "بیوشیمی ص ۴۳ تا ۴۹", "pages": 7, "progPages": 4, "videoMinRaw": 70, "difficulty": "medium", "durationMin": 95}, {"id": "d8_t5", "block": "بلوک ۴ (شب – قفل حافظه)", "subject": "مرور فاصله‌دار", "subjectKey": "review", "title": "مرور ۲۴ ساعته تیترها و فلش‌کارت‌های دیروز + ۱۰ تست نشان‌دار (زرد و قرمز)", "shortTopic": "قفل حافظه شبانه و فلش‌کارت", "pages": 0, "progPages": 0, "videoMinRaw": 0, "difficulty": "light", "durationMin": 45}]}, {"day": 9, "week": 2, "isFriday": false, "label": "روز ۹ — روز مطالعه فعال #۸", "summary": "آناتومی (۱۳ ص) • جنین (۶ ص) • فیزیولوژی (۱۵ ص) • بیوشیمی (۷ ص)", "tasks": [{"id": "d9_t1", "block": "بلوک ۱ – بخش اول (صبح)", "subject": "آناتومی", "subjectKey": "anatomy", "title": "آناتومی سیب سبز: جلد اندام (ص ۹۲ تا ۹۳) + جلد توراکس و شکم (ص ۱ تا ۱۱) (۱۳ ص) + پروگنوز فرد (۵ ص)", "shortTopic": "آناتومی جلد اندام (ص ۹۲ تا ۹۳) + جلد توراکس و شکم (ص ۱ تا ۱۱)", "pages": 13, "progPages": 5, "videoMinRaw": 0, "difficulty": "heavy", "durationMin": 125}, {"id": "d9_t2", "block": "بلوک ۱ – بخش دوم (صبح)", "subject": "جنین‌شناسی", "subjectKey": "embryology", "title": "جنین‌شناسی سیب سبز: ص ۲۲ تا ۲۷ (۶ ص) + پروگنوز فرد (۳ ص)", "shortTopic": "جنین‌شناسی ص ۲۲ تا ۲۷", "pages": 6, "progPages": 3, "videoMinRaw": 0, "difficulty": "medium", "durationMin": 55}, {"id": "d9_t3", "block": "بلوک ۲ (ظهر)", "subject": "فیزیولوژی", "subjectKey": "physiology", "title": "فیلم منتخب فیزیولوژی (۳۰ دقیقه واقعی روی ۲x) + سیب سبز جلد ۱ (ص ۱۱۱ تا ۱۲۵) (۱۵ ص) + پروگنوز فرد (۷ ص)", "shortTopic": "فیزیولوژی جلد ۱ (ص ۱۱۱ تا ۱۲۵)", "pages": 15, "progPages": 7, "videoMinRaw": 50, "difficulty": "heavy", "durationMin": 165}, {"id": "d9_t4", "block": "بلوک ۳ (عصر)", "subject": "بیوشیمی", "subjectKey": "biochemistry", "title": "فیلم قند – بخش ۲ (۴۰ دقیقه روی دور ۲x) + سیب سبز (ص ۵۰ تا ۵۶ — ۷ ص) + پروگنوز فرد (۴ ص)", "shortTopic": "بیوشیمی ص ۵۰ تا ۵۶", "pages": 7, "progPages": 4, "videoMinRaw": 70, "difficulty": "medium", "durationMin": 95}, {"id": "d9_t5", "block": "بلوک ۴ (شب – قفل حافظه)", "subject": "مرور فاصله‌دار", "subjectKey": "review", "title": "مرور ۲۴ ساعته تیترها و فلش‌کارت‌های دیروز + ۱۰ تست نشان‌دار (زرد و قرمز)", "shortTopic": "قفل حافظه شبانه و فلش‌کارت", "pages": 0, "progPages": 0, "videoMinRaw": 0, "difficulty": "light", "durationMin": 45}]}, {"day": 10, "week": 2, "isFriday": false, "label": "روز ۱۰ — روز مطالعه فعال #۹", "summary": "آناتومی (۱۳ ص) • بافت (۹ ص) • فیزیولوژی (۱۵ ص) • بیوشیمی (۷ ص)", "tasks": [{"id": "d10_t1", "block": "بلوک ۱ – بخش اول (صبح)", "subject": "آناتومی", "subjectKey": "anatomy", "title": "آناتومی سیب سبز: جلد توراکس و شکم (ص ۱۲ تا ۲۴) (۱۳ ص) + پروگنوز فرد (۵ ص)", "shortTopic": "آناتومی جلد توراکس و شکم (ص ۱۲ تا ۲۴)", "pages": 13, "progPages": 5, "videoMinRaw": 0, "difficulty": "heavy", "durationMin": 125}, {"id": "d10_t2", "block": "بلوک ۱ – بخش دوم (صبح)", "subject": "بافت‌شناسی", "subjectKey": "histology", "title": "بافت‌شناسی سیب سبز: ص ۳۷ تا ۴۵ (۹ ص) + پروگنوز فرد (۴ ص)", "shortTopic": "بافت‌شناسی ص ۳۷ تا ۴۵", "pages": 9, "progPages": 4, "videoMinRaw": 0, "difficulty": "medium", "durationMin": 65}, {"id": "d10_t3", "block": "بلوک ۲ (ظهر)", "subject": "فیزیولوژی", "subjectKey": "physiology", "title": "فیلم منتخب فیزیولوژی (۳۰ دقیقه واقعی روی ۲x) + سیب سبز جلد ۱ (ص ۱۲۶ تا ۱۴۰) (۱۵ ص) + پروگنوز فرد (۷ ص)", "shortTopic": "فیزیولوژی جلد ۱ (ص ۱۲۶ تا ۱۴۰)", "pages": 15, "progPages": 7, "videoMinRaw": 50, "difficulty": "heavy", "durationMin": 165}, {"id": "d10_t4", "block": "بلوک ۳ (عصر)", "subject": "بیوشیمی", "subjectKey": "biochemistry", "title": "فیلم قند – بخش ۳ (۴۰ دقیقه روی دور ۲x) + سیب سبز (ص ۵۷ تا ۶۳ — ۷ ص) + پروگنوز فرد (۴ ص)", "shortTopic": "بیوشیمی ص ۵۷ تا ۶۳", "pages": 7, "progPages": 4, "videoMinRaw": 70, "difficulty": "medium", "durationMin": 95}, {"id": "d10_t5", "block": "بلوک ۴ (شب – قفل حافظه)", "subject": "مرور فاصله‌دار", "subjectKey": "review", "title": "مرور ۲۴ ساعته تیترها و فلش‌کارت‌های دیروز + ۱۰ تست نشان‌دار (زرد و قرمز)", "shortTopic": "قفل حافظه شبانه و فلش‌کارت", "pages": 0, "progPages": 0, "videoMinRaw": 0, "difficulty": "light", "durationMin": 45}]}, {"day": 11, "week": 2, "isFriday": false, "label": "روز ۱۱ — روز مطالعه فعال #۱۰", "summary": "آناتومی (۱۳ ص) • جنین (۶ ص) • فیزیولوژی (۱۵ ص) • بیوشیمی (۷ ص)", "tasks": [{"id": "d11_t1", "block": "بلوک ۱ – بخش اول (صبح)", "subject": "آناتومی", "subjectKey": "anatomy", "title": "آناتومی سیب سبز: جلد توراکس و شکم (ص ۲۵ تا ۳۷) (۱۳ ص) + پروگنوز فرد (۵ ص)", "shortTopic": "آناتومی جلد توراکس و شکم (ص ۲۵ تا ۳۷)", "pages": 13, "progPages": 5, "videoMinRaw": 0, "difficulty": "heavy", "durationMin": 125}, {"id": "d11_t2", "block": "بلوک ۱ – بخش دوم (صبح)", "subject": "جنین‌شناسی", "subjectKey": "embryology", "title": "جنین‌شناسی سیب سبز: ص ۲۸ تا ۳۳ (۶ ص) + پروگنوز فرد (۳ ص)", "shortTopic": "جنین‌شناسی ص ۲۸ تا ۳۳", "pages": 6, "progPages": 3, "videoMinRaw": 0, "difficulty": "medium", "durationMin": 55}, {"id": "d11_t3", "block": "بلوک ۲ (ظهر)", "subject": "فیزیولوژی", "subjectKey": "physiology", "title": "فیلم منتخب فیزیولوژی (۳۰ دقیقه واقعی روی ۲x) + سیب سبز جلد ۱ (ص ۱۴۱ تا ۱۵۵) (۱۵ ص) + پروگنوز فرد (۷ ص)", "shortTopic": "فیزیولوژی جلد ۱ (ص ۱۴۱ تا ۱۵۵)", "pages": 15, "progPages": 7, "videoMinRaw": 50, "difficulty": "heavy", "durationMin": 165}, {"id": "d11_t4", "block": "بلوک ۳ (عصر)", "subject": "بیوشیمی", "subjectKey": "biochemistry", "title": "فیلم قند – بخش ۴ (۴۰ دقیقه روی دور ۲x) + سیب سبز (ص ۶۴ تا ۷۰ — ۷ ص) + پروگنوز فرد (۴ ص)", "shortTopic": "بیوشیمی ص ۶۴ تا ۷۰", "pages": 7, "progPages": 4, "videoMinRaw": 70, "difficulty": "medium", "durationMin": 95}, {"id": "d11_t5", "block": "بلوک ۴ (شب – قفل حافظه)", "subject": "مرور فاصله‌دار", "subjectKey": "review", "title": "مرور ۲۴ ساعته تیترها و فلش‌کارت‌های دیروز + ۱۰ تست نشان‌دار (زرد و قرمز)", "shortTopic": "قفل حافظه شبانه و فلش‌کارت", "pages": 0, "progPages": 0, "videoMinRaw": 0, "difficulty": "light", "durationMin": 45}]}, {"day": 12, "week": 2, "isFriday": false, "label": "روز ۱۲ — روز مطالعه فعال #۱۱", "summary": "آناتومی (۱۳ ص) • بافت (۹ ص) • فیزیولوژی (۱۵ ص) • بیوشیمی (۷ ص)", "tasks": [{"id": "d12_t1", "block": "بلوک ۱ – بخش اول (صبح)", "subject": "آناتومی", "subjectKey": "anatomy", "title": "آناتومی سیب سبز: جلد توراکس و شکم (ص ۳۸ تا ۵۰) (۱۳ ص) + پروگنوز فرد (۵ ص)", "shortTopic": "آناتومی جلد توراکس و شکم (ص ۳۸ تا ۵۰)", "pages": 13, "progPages": 5, "videoMinRaw": 0, "difficulty": "heavy", "durationMin": 125}, {"id": "d12_t2", "block": "بلوک ۱ – بخش دوم (صبح)", "subject": "بافت‌شناسی", "subjectKey": "histology", "title": "بافت‌شناسی سیب سبز: ص ۴۶ تا ۵۴ (۹ ص) + پروگنوز فرد (۴ ص)", "shortTopic": "بافت‌شناسی ص ۴۶ تا ۵۴", "pages": 9, "progPages": 4, "videoMinRaw": 0, "difficulty": "medium", "durationMin": 65}, {"id": "d12_t3", "block": "بلوک ۲ (ظهر)", "subject": "فیزیولوژی", "subjectKey": "physiology", "title": "فیلم منتخب فیزیولوژی (۳۰ دقیقه واقعی روی ۲x) + سیب سبز جلد ۱ (ص ۱۵۶ تا ۱۷۰) (۱۵ ص) + پروگنوز فرد (۷ ص)", "shortTopic": "فیزیولوژی جلد ۱ (ص ۱۵۶ تا ۱۷۰)", "pages": 15, "progPages": 7, "videoMinRaw": 50, "difficulty": "heavy", "durationMin": 165}, {"id": "d12_t4", "block": "بلوک ۳ (عصر)", "subject": "بیوشیمی", "subjectKey": "biochemistry", "title": "فیلم قند – بخش ۵ (۴۰ دقیقه روی دور ۲x) + سیب سبز (ص ۷۱ تا ۷۷ — ۷ ص) + پروگنوز فرد (۴ ص)", "shortTopic": "بیوشیمی ص ۷۱ تا ۷۷", "pages": 7, "progPages": 4, "videoMinRaw": 70, "difficulty": "medium", "durationMin": 95}, {"id": "d12_t5", "block": "بلوک ۴ (شب – قفل حافظه)", "subject": "مرور فاصله‌دار", "subjectKey": "review", "title": "مرور ۲۴ ساعته تیترها و فلش‌کارت‌های دیروز + ۱۰ تست نشان‌دار (زرد و قرمز)", "shortTopic": "قفل حافظه شبانه و فلش‌کارت", "pages": 0, "progPages": 0, "videoMinRaw": 0, "difficulty": "light", "durationMin": 45}]}, {"day": 13, "week": 2, "isFriday": false, "label": "روز ۱۳ — روز مطالعه فعال #۱۲", "summary": "آناتومی (۱۳ ص) • جنین (۶ ص) • فیزیولوژی (۱۵ ص) • بیوشیمی (۷ ص)", "tasks": [{"id": "d13_t1", "block": "بلوک ۱ – بخش اول (صبح)", "subject": "آناتومی", "subjectKey": "anatomy", "title": "آناتومی سیب سبز: جلد توراکس و شکم (ص ۵۱ تا ۶۳) (۱۳ ص) + پروگنوز فرد (۵ ص)", "shortTopic": "آناتومی جلد توراکس و شکم (ص ۵۱ تا ۶۳)", "pages": 13, "progPages": 5, "videoMinRaw": 0, "difficulty": "heavy", "durationMin": 125}, {"id": "d13_t2", "block": "بلوک ۱ – بخش دوم (صبح)", "subject": "جنین‌شناسی", "subjectKey": "embryology", "title": "جنین‌شناسی سیب سبز: ص ۳۴ تا ۳۹ (۶ ص) + پروگنوز فرد (۲ ص)", "shortTopic": "جنین‌شناسی ص ۳۴ تا ۳۹", "pages": 6, "progPages": 2, "videoMinRaw": 0, "difficulty": "medium", "durationMin": 55}, {"id": "d13_t3", "block": "بلوک ۲ (ظهر)", "subject": "فیزیولوژی", "subjectKey": "physiology", "title": "فیلم منتخب فیزیولوژی (۳۰ دقیقه واقعی روی ۲x) + سیب سبز جلد ۱ (ص ۱۷۱ تا ۱۷۷) + جلد ۲ (ص ۱ تا ۸) (۱۵ ص) + پروگنوز فرد (۷ ص)", "shortTopic": "فیزیولوژی جلد ۱ (ص ۱۷۱ تا ۱۷۷) + جلد ۲ (ص ۱ تا ۸)", "pages": 15, "progPages": 7, "videoMinRaw": 50, "difficulty": "heavy", "durationMin": 165}, {"id": "d13_t4", "block": "بلوک ۳ (عصر)", "subject": "بیوشیمی", "subjectKey": "biochemistry", "title": "فیلم قند – بخش ۶ و اتمام (۴۰ دقیقه روی دور ۲x) + سیب سبز (ص ۷۸ تا ۸۴ — ۷ ص) + پروگنوز فرد (۴ ص)", "shortTopic": "بیوشیمی ص ۷۸ تا ۸۴", "pages": 7, "progPages": 4, "videoMinRaw": 70, "difficulty": "medium", "durationMin": 95}, {"id": "d13_t5", "block": "بلوک ۴ (شب – قفل حافظه)", "subject": "مرور فاصله‌دار", "subjectKey": "review", "title": "مرور ۲۴ ساعته تیترها و فلش‌کارت‌های دیروز + ۱۰ تست نشان‌دار (زرد و قرمز)", "shortTopic": "قفل حافظه شبانه و فلش‌کارت", "pages": 0, "progPages": 0, "videoMinRaw": 0, "difficulty": "light", "durationMin": 45}]}, {"day": 14, "week": 2, "isFriday": true, "label": "جمعه هفته ۲ — جبرانی، مرور تجمیعی و آزمونک ۶۰ تستی", "summary": "اتمام اندام و نیمه اول توراکس و شکم، اتمام فیزیو جلد ۱، متابولیسم قند", "tasks": [{"id": "d14_t1", "block": "بلوک ۱ (صبح – ۲ ساعت)", "subject": "جبرانی", "subjectKey": "review", "title": "تکمیل عقب‌افتادگی‌های احتمالی هفته (صفحات درسنامه یا تست‌های باقی‌مانده)", "shortTopic": "جبران عقب‌افتادگی‌های هفته", "pages": 0, "progPages": 0, "videoMinRaw": 0, "difficulty": "medium", "durationMin": 120}, {"id": "d14_t2", "block": "بلوک ۲ (قبل از ظهر – ۱ ساعت)", "subject": "مرور هفتگی", "subjectKey": "review", "title": "تورق سریع هایلایت‌ها، فلش‌کارت‌ها و تست‌های قرمز و زرد این هفته", "shortTopic": "مرور تجمیعی هفته ۲", "pages": 0, "progPages": 0, "videoMinRaw": 0, "difficulty": "light", "durationMin": 60}, {"id": "d14_t3", "block": "بلوک ۳ (ظهر – ۱.۵ تا ۲ ساعت)", "subject": "آزمونک", "subjectKey": "exam", "title": "آزمونک ۶۰ تستی زمان‌دار از مباحث هفته ۲ + تحلیل پاسخ‌نامه", "shortTopic": "آزمونک ۶۰ تستی هفته ۲", "pages": 0, "progPages": 0, "videoMinRaw": 0, "difficulty": "heavy", "durationMin": 75}, {"id": "d14_t4", "block": "عصر جمعه", "subject": "استراحت", "subjectKey": "rest", "title": "استراحت مطلق، ریکاوری ذهنی و دوری از کتاب برای شارژ کامل هفته بعد", "shortTopic": "استراحت و ریکاوری", "pages": 0, "progPages": 0, "videoMinRaw": 0, "difficulty": "light", "durationMin": 0}]}, {"day": 15, "week": 3, "isFriday": false, "label": "روز ۱۵ — روز مطالعه فعال #۱۳", "summary": "آناتومی (۱۳ ص) • بافت (۹ ص) • فیزیولوژی (۱۵ ص) • بیوشیمی (۷ ص)", "tasks": [{"id": "d15_t1", "block": "بلوک ۱ – بخش اول (صبح)", "subject": "آناتومی", "subjectKey": "anatomy", "title": "آناتومی سیب سبز: جلد توراکس و شکم (ص ۶۴ تا ۷۶) (۱۳ ص) + پروگنوز فرد (۵ ص)", "shortTopic": "آناتومی جلد توراکس و شکم (ص ۶۴ تا ۷۶)", "pages": 13, "progPages": 5, "videoMinRaw": 0, "difficulty": "heavy", "durationMin": 125}, {"id": "d15_t2", "block": "بلوک ۱ – بخش دوم (صبح)", "subject": "بافت‌شناسی", "subjectKey": "histology", "title": "بافت‌شناسی سیب سبز: ص ۵۵ تا ۶۳ (۹ ص) + پروگنوز فرد (۴ ص)", "shortTopic": "بافت‌شناسی ص ۵۵ تا ۶۳", "pages": 9, "progPages": 4, "videoMinRaw": 0, "difficulty": "medium", "durationMin": 65}, {"id": "d15_t3", "block": "بلوک ۲ (ظهر)", "subject": "فیزیولوژی", "subjectKey": "physiology", "title": "فیلم منتخب فیزیولوژی (۳۰ دقیقه واقعی روی ۲x) + سیب سبز جلد ۲ (ص ۹ تا ۲۳) (۱۵ ص) + پروگنوز فرد (۷ ص)", "shortTopic": "فیزیولوژی جلد ۲ (ص ۹ تا ۲۳)", "pages": 15, "progPages": 7, "videoMinRaw": 50, "difficulty": "heavy", "durationMin": 165}, {"id": "d15_t4", "block": "بلوک ۳ (عصر)", "subject": "بیوشیمی", "subjectKey": "biochemistry", "title": "فیلم لیپید – بخش ۱ (۳۵ دقیقه روی دور ۲x) + سیب سبز (ص ۸۵ تا ۹۱ — ۷ ص) + پروگنوز فرد (۴ ص)", "shortTopic": "بیوشیمی ص ۸۵ تا ۹۱", "pages": 7, "progPages": 4, "videoMinRaw": 60, "difficulty": "medium", "durationMin": 95}, {"id": "d15_t5", "block": "بلوک ۴ (شب – قفل حافظه)", "subject": "مرور فاصله‌دار", "subjectKey": "review", "title": "مرور ۲۴ ساعته تیترها و فلش‌کارت‌های دیروز + ۱۰ تست نشان‌دار (زرد و قرمز)", "shortTopic": "قفل حافظه شبانه و فلش‌کارت", "pages": 0, "progPages": 0, "videoMinRaw": 0, "difficulty": "light", "durationMin": 45}]}, {"day": 16, "week": 3, "isFriday": false, "label": "روز ۱۶ — روز مطالعه فعال #۱۴", "summary": "آناتومی (۱۳ ص) • جنین (۶ ص) • فیزیولوژی (۱۵ ص) • بیوشیمی (۷ ص)", "tasks": [{"id": "d16_t1", "block": "بلوک ۱ – بخش اول (صبح)", "subject": "آناتومی", "subjectKey": "anatomy", "title": "آناتومی سیب سبز: جلد توراکس و شکم (ص ۷۷ تا ۸۹) (۱۳ ص) + پروگنوز فرد (۵ ص)", "shortTopic": "آناتومی جلد توراکس و شکم (ص ۷۷ تا ۸۹)", "pages": 13, "progPages": 5, "videoMinRaw": 0, "difficulty": "heavy", "durationMin": 125}, {"id": "d16_t2", "block": "بلوک ۱ – بخش دوم (صبح)", "subject": "جنین‌شناسی", "subjectKey": "embryology", "title": "جنین‌شناسی سیب سبز: ص ۴۰ تا ۴۵ (۶ ص) + پروگنوز فرد (۲ ص)", "shortTopic": "جنین‌شناسی ص ۴۰ تا ۴۵", "pages": 6, "progPages": 2, "videoMinRaw": 0, "difficulty": "medium", "durationMin": 55}, {"id": "d16_t3", "block": "بلوک ۲ (ظهر)", "subject": "فیزیولوژی", "subjectKey": "physiology", "title": "فیلم منتخب فیزیولوژی (۳۰ دقیقه واقعی روی ۲x) + سیب سبز جلد ۲ (ص ۲۴ تا ۳۸) (۱۵ ص) + پروگنوز فرد (۷ ص)", "shortTopic": "فیزیولوژی جلد ۲ (ص ۲۴ تا ۳۸)", "pages": 15, "progPages": 7, "videoMinRaw": 50, "difficulty": "heavy", "durationMin": 165}, {"id": "d16_t4", "block": "بلوک ۳ (عصر)", "subject": "بیوشیمی", "subjectKey": "biochemistry", "title": "فیلم لیپید – بخش ۲ (۳۵ دقیقه روی دور ۲x) + سیب سبز (ص ۹۲ تا ۹۸ — ۷ ص) + پروگنوز فرد (۴ ص)", "shortTopic": "بیوشیمی ص ۹۲ تا ۹۸", "pages": 7, "progPages": 4, "videoMinRaw": 60, "difficulty": "medium", "durationMin": 95}, {"id": "d16_t5", "block": "بلوک ۴ (شب – قفل حافظه)", "subject": "مرور فاصله‌دار", "subjectKey": "review", "title": "مرور ۲۴ ساعته تیترها و فلش‌کارت‌های دیروز + ۱۰ تست نشان‌دار (زرد و قرمز)", "shortTopic": "قفل حافظه شبانه و فلش‌کارت", "pages": 0, "progPages": 0, "videoMinRaw": 0, "difficulty": "light", "durationMin": 45}]}, {"day": 17, "week": 3, "isFriday": false, "label": "روز ۱۷ — روز مطالعه فعال #۱۵", "summary": "آناتومی (۱۳ ص) • بافت (۹ ص) • فیزیولوژی (۱۵ ص) • بیوشیمی (۷ ص)", "tasks": [{"id": "d17_t1", "block": "بلوک ۱ – بخش اول (صبح)", "subject": "آناتومی", "subjectKey": "anatomy", "title": "آناتومی سیب سبز: جلد توراکس و شکم (ص ۹۰ تا ۱۰۲) (۱۳ ص) + پروگنوز فرد (۵ ص)", "shortTopic": "آناتومی جلد توراکس و شکم (ص ۹۰ تا ۱۰۲)", "pages": 13, "progPages": 5, "videoMinRaw": 0, "difficulty": "heavy", "durationMin": 125}, {"id": "d17_t2", "block": "بلوک ۱ – بخش دوم (صبح)", "subject": "بافت‌شناسی", "subjectKey": "histology", "title": "بافت‌شناسی سیب سبز: ص ۶۴ تا ۷۲ (۹ ص) + پروگنوز فرد (۳ ص)", "shortTopic": "بافت‌شناسی ص ۶۴ تا ۷۲", "pages": 9, "progPages": 3, "videoMinRaw": 0, "difficulty": "medium", "durationMin": 65}, {"id": "d17_t3", "block": "بلوک ۲ (ظهر)", "subject": "فیزیولوژی", "subjectKey": "physiology", "title": "فیلم منتخب فیزیولوژی (۳۰ دقیقه واقعی روی ۲x) + سیب سبز جلد ۲ (ص ۳۹ تا ۵۳) (۱۵ ص) + پروگنوز فرد (۷ ص)", "shortTopic": "فیزیولوژی جلد ۲ (ص ۳۹ تا ۵۳)", "pages": 15, "progPages": 7, "videoMinRaw": 50, "difficulty": "heavy", "durationMin": 165}, {"id": "d17_t4", "block": "بلوک ۳ (عصر)", "subject": "بیوشیمی", "subjectKey": "biochemistry", "title": "فیلم لیپید – بخش ۳ (۳۵ دقیقه روی دور ۲x) + سیب سبز (ص ۹۹ تا ۱۰۵ — ۷ ص) + پروگنوز فرد (۴ ص)", "shortTopic": "بیوشیمی ص ۹۹ تا ۱۰۵", "pages": 7, "progPages": 4, "videoMinRaw": 60, "difficulty": "medium", "durationMin": 95}, {"id": "d17_t5", "block": "بلوک ۴ (شب – قفل حافظه)", "subject": "مرور فاصله‌دار", "subjectKey": "review", "title": "مرور ۲۴ ساعته تیترها و فلش‌کارت‌های دیروز + ۱۰ تست نشان‌دار (زرد و قرمز)", "shortTopic": "قفل حافظه شبانه و فلش‌کارت", "pages": 0, "progPages": 0, "videoMinRaw": 0, "difficulty": "light", "durationMin": 45}]}, {"day": 18, "week": 3, "isFriday": false, "label": "روز ۱۸ — روز مطالعه فعال #۱۶", "summary": "آناتومی (۱۲ ص) • جنین (۶ ص) • فیزیولوژی (۱۵ ص) • بیوشیمی (۷ ص)", "tasks": [{"id": "d18_t1", "block": "بلوک ۱ – بخش اول (صبح)", "subject": "آناتومی", "subjectKey": "anatomy", "title": "آناتومی سیب سبز: جلد توراکس و شکم (ص ۱۰۳ تا ۱۱۴) (۱۲ ص) + پروگنوز فرد (۵ ص)", "shortTopic": "آناتومی جلد توراکس و شکم (ص ۱۰۳ تا ۱۱۴)", "pages": 12, "progPages": 5, "videoMinRaw": 0, "difficulty": "heavy", "durationMin": 125}, {"id": "d18_t2", "block": "بلوک ۱ – بخش دوم (صبح)", "subject": "جنین‌شناسی", "subjectKey": "embryology", "title": "جنین‌شناسی سیب سبز: ص ۴۶ تا ۵۱ (۶ ص) + پروگنوز فرد (۲ ص)", "shortTopic": "جنین‌شناسی ص ۴۶ تا ۵۱", "pages": 6, "progPages": 2, "videoMinRaw": 0, "difficulty": "medium", "durationMin": 55}, {"id": "d18_t3", "block": "بلوک ۲ (ظهر)", "subject": "فیزیولوژی", "subjectKey": "physiology", "title": "فیلم منتخب فیزیولوژی (۳۰ دقیقه واقعی روی ۲x) + سیب سبز جلد ۲ (ص ۵۴ تا ۶۸) (۱۵ ص) + پروگنوز فرد (۷ ص)", "shortTopic": "فیزیولوژی جلد ۲ (ص ۵۴ تا ۶۸)", "pages": 15, "progPages": 7, "videoMinRaw": 50, "difficulty": "heavy", "durationMin": 165}, {"id": "d18_t4", "block": "بلوک ۳ (عصر)", "subject": "بیوشیمی", "subjectKey": "biochemistry", "title": "فیلم لیپید – بخش ۴ (۳۵ دقیقه روی دور ۲x) + سیب سبز (ص ۱۰۶ تا ۱۱۲ — ۷ ص) + پروگنوز فرد (۴ ص)", "shortTopic": "بیوشیمی ص ۱۰۶ تا ۱۱۲", "pages": 7, "progPages": 4, "videoMinRaw": 55, "difficulty": "medium", "durationMin": 95}, {"id": "d18_t5", "block": "بلوک ۴ (شب – قفل حافظه)", "subject": "مرور فاصله‌دار", "subjectKey": "review", "title": "مرور ۲۴ ساعته تیترها و فلش‌کارت‌های دیروز + ۱۰ تست نشان‌دار (زرد و قرمز)", "shortTopic": "قفل حافظه شبانه و فلش‌کارت", "pages": 0, "progPages": 0, "videoMinRaw": 0, "difficulty": "light", "durationMin": 45}]}, {"day": 19, "week": 3, "isFriday": false, "label": "روز ۱۹ — روز مطالعه فعال #۱۷", "summary": "آناتومی (۱۲ ص) • بافت (۹ ص) • فیزیولوژی (۱۵ ص) • بیوشیمی (۷ ص)", "tasks": [{"id": "d19_t1", "block": "بلوک ۱ – بخش اول (صبح)", "subject": "آناتومی", "subjectKey": "anatomy", "title": "آناتومی سیب سبز: جلد توراکس و شکم (ص ۱۱۵ تا ۱۲۲) + جلد سر و گردن (ص ۱ تا ۴) (۱۲ ص) + پروگنوز فرد (۵ ص)", "shortTopic": "آناتومی جلد توراکس و شکم (ص ۱۱۵ تا ۱۲۲) + جلد سر و گردن (ص ۱ تا ۴)", "pages": 12, "progPages": 5, "videoMinRaw": 0, "difficulty": "heavy", "durationMin": 125}, {"id": "d19_t2", "block": "بلوک ۱ – بخش دوم (صبح)", "subject": "بافت‌شناسی", "subjectKey": "histology", "title": "بافت‌شناسی سیب سبز: ص ۷۳ تا ۸۱ (۹ ص) + پروگنوز فرد (۳ ص)", "shortTopic": "بافت‌شناسی ص ۷۳ تا ۸۱", "pages": 9, "progPages": 3, "videoMinRaw": 0, "difficulty": "medium", "durationMin": 65}, {"id": "d19_t3", "block": "بلوک ۲ (ظهر)", "subject": "فیزیولوژی", "subjectKey": "physiology", "title": "فیلم منتخب فیزیولوژی (۳۰ دقیقه واقعی روی ۲x) + سیب سبز جلد ۲ (ص ۶۹ تا ۸۳) (۱۵ ص) + پروگنوز فرد (۷ ص)", "shortTopic": "فیزیولوژی جلد ۲ (ص ۶۹ تا ۸۳)", "pages": 15, "progPages": 7, "videoMinRaw": 50, "difficulty": "heavy", "durationMin": 165}, {"id": "d19_t4", "block": "بلوک ۳ (عصر)", "subject": "بیوشیمی", "subjectKey": "biochemistry", "title": "فیلم لیپید – بخش ۵ (۳۰ دقیقه روی دور ۲x) + سیب سبز (ص ۱۱۳ تا ۱۱۹ — ۷ ص) + پروگنوز فرد (۴ ص)", "shortTopic": "بیوشیمی ص ۱۱۳ تا ۱۱۹", "pages": 7, "progPages": 4, "videoMinRaw": 55, "difficulty": "medium", "durationMin": 95}, {"id": "d19_t5", "block": "بلوک ۴ (شب – قفل حافظه)", "subject": "مرور فاصله‌دار", "subjectKey": "review", "title": "مرور ۲۴ ساعته تیترها و فلش‌کارت‌های دیروز + ۱۰ تست نشان‌دار (زرد و قرمز)", "shortTopic": "قفل حافظه شبانه و فلش‌کارت", "pages": 0, "progPages": 0, "videoMinRaw": 0, "difficulty": "light", "durationMin": 45}]}, {"day": 20, "week": 3, "isFriday": false, "label": "روز ۲۰ — روز مطالعه فعال #۱۸", "summary": "آناتومی (۱۲ ص) • جنین (۶ ص) • فیزیولوژی (۱۵ ص) • بیوشیمی (۷ ص)", "tasks": [{"id": "d20_t1", "block": "بلوک ۱ – بخش اول (صبح)", "subject": "آناتومی", "subjectKey": "anatomy", "title": "آناتومی سیب سبز: جلد سر و گردن (ص ۵ تا ۱۶) (۱۲ ص) + پروگنوز فرد (۴ ص)", "shortTopic": "آناتومی جلد سر و گردن (ص ۵ تا ۱۶)", "pages": 12, "progPages": 4, "videoMinRaw": 0, "difficulty": "heavy", "durationMin": 125}, {"id": "d20_t2", "block": "بلوک ۱ – بخش دوم (صبح)", "subject": "جنین‌شناسی", "subjectKey": "embryology", "title": "جنین‌شناسی سیب سبز: ص ۵۲ تا ۵۷ (۶ ص) + پروگنوز فرد (۲ ص)", "shortTopic": "جنین‌شناسی ص ۵۲ تا ۵۷", "pages": 6, "progPages": 2, "videoMinRaw": 0, "difficulty": "medium", "durationMin": 55}, {"id": "d20_t3", "block": "بلوک ۲ (ظهر)", "subject": "فیزیولوژی", "subjectKey": "physiology", "title": "فیلم منتخب فیزیولوژی (۳۰ دقیقه واقعی روی ۲x) + سیب سبز جلد ۲ (ص ۸۴ تا ۹۸) (۱۵ ص) + پروگنوز فرد (۷ ص)", "shortTopic": "فیزیولوژی جلد ۲ (ص ۸۴ تا ۹۸)", "pages": 15, "progPages": 7, "videoMinRaw": 50, "difficulty": "heavy", "durationMin": 165}, {"id": "d20_t4", "block": "بلوک ۳ (عصر)", "subject": "بیوشیمی", "subjectKey": "biochemistry", "title": "فیلم لیپید – بخش ۶ و اتمام (۳۰ دقیقه روی دور ۲x) + سیب سبز (ص ۱۲۰ تا ۱۲۶ — ۷ ص) + پروگنوز فرد (۳ ص)", "shortTopic": "بیوشیمی ص ۱۲۰ تا ۱۲۶", "pages": 7, "progPages": 3, "videoMinRaw": 50, "difficulty": "medium", "durationMin": 95}, {"id": "d20_t5", "block": "بلوک ۴ (شب – قفل حافظه)", "subject": "مرور فاصله‌دار", "subjectKey": "review", "title": "مرور ۲۴ ساعته تیترها و فلش‌کارت‌های دیروز + ۱۰ تست نشان‌دار (زرد و قرمز)", "shortTopic": "قفل حافظه شبانه و فلش‌کارت", "pages": 0, "progPages": 0, "videoMinRaw": 0, "difficulty": "light", "durationMin": 45}]}, {"day": 21, "week": 3, "isFriday": true, "label": "جمعه هفته ۳ — جبرانی، مرور تجمیعی و آزمونک ۶۰ تستی", "summary": "اتمام توراکس و شکم، فیزیو جلد ۲، متابولیسم لیپید، بافت و جنین میانی", "tasks": [{"id": "d21_t1", "block": "بلوک ۱ (صبح – ۲ ساعت)", "subject": "جبرانی", "subjectKey": "review", "title": "تکمیل عقب‌افتادگی‌های احتمالی هفته (صفحات درسنامه یا تست‌های باقی‌مانده)", "shortTopic": "جبران عقب‌افتادگی‌های هفته", "pages": 0, "progPages": 0, "videoMinRaw": 0, "difficulty": "medium", "durationMin": 120}, {"id": "d21_t2", "block": "بلوک ۲ (قبل از ظهر – ۱ ساعت)", "subject": "مرور هفتگی", "subjectKey": "review", "title": "تورق سریع هایلایت‌ها، فلش‌کارت‌ها و تست‌های قرمز و زرد این هفته", "shortTopic": "مرور تجمیعی هفته ۳", "pages": 0, "progPages": 0, "videoMinRaw": 0, "difficulty": "light", "durationMin": 60}, {"id": "d21_t3", "block": "بلوک ۳ (ظهر – ۱.۵ تا ۲ ساعت)", "subject": "آزمونک", "subjectKey": "exam", "title": "آزمونک ۶۰ تستی زمان‌دار از مباحث هفته ۳ + تحلیل پاسخ‌نامه", "shortTopic": "آزمونک ۶۰ تستی هفته ۳", "pages": 0, "progPages": 0, "videoMinRaw": 0, "difficulty": "heavy", "durationMin": 75}, {"id": "d21_t4", "block": "عصر جمعه", "subject": "استراحت", "subjectKey": "rest", "title": "استراحت مطلق، ریکاوری ذهنی و دوری از کتاب برای شارژ کامل هفته بعد", "shortTopic": "استراحت و ریکاوری", "pages": 0, "progPages": 0, "videoMinRaw": 0, "difficulty": "light", "durationMin": 0}]}, {"day": 22, "week": 4, "isFriday": false, "label": "روز ۲۲ — روز مطالعه فعال #۱۹", "summary": "آناتومی (۱۲ ص) • بافت (۹ ص) • فیزیولوژی (۱۵ ص) • بیوشیمی (۷ ص)", "tasks": [{"id": "d22_t1", "block": "بلوک ۱ – بخش اول (صبح)", "subject": "آناتومی", "subjectKey": "anatomy", "title": "آناتومی سیب سبز: جلد سر و گردن (ص ۱۷ تا ۲۸) (۱۲ ص) + پروگنوز فرد (۴ ص)", "shortTopic": "آناتومی جلد سر و گردن (ص ۱۷ تا ۲۸)", "pages": 12, "progPages": 4, "videoMinRaw": 0, "difficulty": "heavy", "durationMin": 125}, {"id": "d22_t2", "block": "بلوک ۱ – بخش دوم (صبح)", "subject": "بافت‌شناسی", "subjectKey": "histology", "title": "بافت‌شناسی سیب سبز: ص ۸۲ تا ۹۰ (۹ ص) + پروگنوز فرد (۳ ص)", "shortTopic": "بافت‌شناسی ص ۸۲ تا ۹۰", "pages": 9, "progPages": 3, "videoMinRaw": 0, "difficulty": "medium", "durationMin": 65}, {"id": "d22_t3", "block": "بلوک ۲ (ظهر)", "subject": "فیزیولوژی", "subjectKey": "physiology", "title": "فیلم منتخب فیزیولوژی (۳۰ دقیقه واقعی روی ۲x) + سیب سبز جلد ۲ (ص ۹۹ تا ۱۱۲) + جلد ۳ (ص ۱ تا ۱) (۱۵ ص) + پروگنوز فرد (۷ ص)", "shortTopic": "فیزیولوژی جلد ۲ (ص ۹۹ تا ۱۱۲) + جلد ۳ (ص ۱ تا ۱)", "pages": 15, "progPages": 7, "videoMinRaw": 50, "difficulty": "heavy", "durationMin": 165}, {"id": "d22_t4", "block": "بلوک ۳ (عصر)", "subject": "بیوشیمی", "subjectKey": "biochemistry", "title": "فیلم هورمون – بخش ۱ (۲۵ دقیقه روی دور ۲x) + سیب سبز (ص ۱۲۷ تا ۱۳۳ — ۷ ص) + پروگنوز فرد (۳ ص)", "shortTopic": "بیوشیمی ص ۱۲۷ تا ۱۳۳", "pages": 7, "progPages": 3, "videoMinRaw": 45, "difficulty": "medium", "durationMin": 95}, {"id": "d22_t5", "block": "بلوک ۴ (شب – قفل حافظه)", "subject": "مرور فاصله‌دار", "subjectKey": "review", "title": "مرور ۲۴ ساعته تیترها و فلش‌کارت‌های دیروز + ۱۰ تست نشان‌دار (زرد و قرمز)", "shortTopic": "قفل حافظه شبانه و فلش‌کارت", "pages": 0, "progPages": 0, "videoMinRaw": 0, "difficulty": "light", "durationMin": 45}]}, {"day": 23, "week": 4, "isFriday": false, "label": "روز ۲۳ — روز مطالعه فعال #۲۰", "summary": "آناتومی (۱۲ ص) • جنین (۶ ص) • فیزیولوژی (۱۵ ص) • بیوشیمی (۷ ص)", "tasks": [{"id": "d23_t1", "block": "بلوک ۱ – بخش اول (صبح)", "subject": "آناتومی", "subjectKey": "anatomy", "title": "آناتومی سیب سبز: جلد سر و گردن (ص ۲۹ تا ۴۰) (۱۲ ص) + پروگنوز فرد (۴ ص)", "shortTopic": "آناتومی جلد سر و گردن (ص ۲۹ تا ۴۰)", "pages": 12, "progPages": 4, "videoMinRaw": 0, "difficulty": "heavy", "durationMin": 125}, {"id": "d23_t2", "block": "بلوک ۱ – بخش دوم (صبح)", "subject": "جنین‌شناسی", "subjectKey": "embryology", "title": "جنین‌شناسی سیب سبز: ص ۵۸ تا ۶۳ (۶ ص) + پروگنوز فرد (۲ ص)", "shortTopic": "جنین‌شناسی ص ۵۸ تا ۶۳", "pages": 6, "progPages": 2, "videoMinRaw": 0, "difficulty": "medium", "durationMin": 55}, {"id": "d23_t3", "block": "بلوک ۲ (ظهر)", "subject": "فیزیولوژی", "subjectKey": "physiology", "title": "فیلم منتخب فیزیولوژی (۳۰ دقیقه واقعی روی ۲x) + سیب سبز جلد ۳ (ص ۲ تا ۱۶) (۱۵ ص) + پروگنوز فرد (۷ ص)", "shortTopic": "فیزیولوژی جلد ۳ (ص ۲ تا ۱۶)", "pages": 15, "progPages": 7, "videoMinRaw": 50, "difficulty": "heavy", "durationMin": 165}, {"id": "d23_t4", "block": "بلوک ۳ (عصر)", "subject": "بیوشیمی", "subjectKey": "biochemistry", "title": "فیلم هورمون – بخش ۲ (۲۵ دقیقه روی دور ۲x) + سیب سبز (ص ۱۳۴ تا ۱۴۰ — ۷ ص) + پروگنوز فرد (۳ ص)", "shortTopic": "بیوشیمی ص ۱۳۴ تا ۱۴۰", "pages": 7, "progPages": 3, "videoMinRaw": 45, "difficulty": "medium", "durationMin": 95}, {"id": "d23_t5", "block": "بلوک ۴ (شب – قفل حافظه)", "subject": "مرور فاصله‌دار", "subjectKey": "review", "title": "مرور ۲۴ ساعته تیترها و فلش‌کارت‌های دیروز + ۱۰ تست نشان‌دار (زرد و قرمز)", "shortTopic": "قفل حافظه شبانه و فلش‌کارت", "pages": 0, "progPages": 0, "videoMinRaw": 0, "difficulty": "light", "durationMin": 45}]}, {"day": 24, "week": 4, "isFriday": false, "label": "روز ۲۴ — روز مطالعه فعال #۲۱", "summary": "آناتومی (۱۲ ص) • بافت (۹ ص) • فیزیولوژی (۱۵ ص) • بیوشیمی (۶ ص)", "tasks": [{"id": "d24_t1", "block": "بلوک ۱ – بخش اول (صبح)", "subject": "آناتومی", "subjectKey": "anatomy", "title": "آناتومی سیب سبز: جلد سر و گردن (ص ۴۱ تا ۵۲) (۱۲ ص) + پروگنوز فرد (۴ ص)", "shortTopic": "آناتومی جلد سر و گردن (ص ۴۱ تا ۵۲)", "pages": 12, "progPages": 4, "videoMinRaw": 0, "difficulty": "heavy", "durationMin": 125}, {"id": "d24_t2", "block": "بلوک ۱ – بخش دوم (صبح)", "subject": "بافت‌شناسی", "subjectKey": "histology", "title": "بافت‌شناسی سیب سبز: ص ۹۱ تا ۹۹ (۹ ص) + پروگنوز فرد (۳ ص)", "shortTopic": "بافت‌شناسی ص ۹۱ تا ۹۹", "pages": 9, "progPages": 3, "videoMinRaw": 0, "difficulty": "medium", "durationMin": 65}, {"id": "d24_t3", "block": "بلوک ۲ (ظهر)", "subject": "فیزیولوژی", "subjectKey": "physiology", "title": "فیلم منتخب فیزیولوژی (۳۰ دقیقه واقعی روی ۲x) + سیب سبز جلد ۳ (ص ۱۷ تا ۳۱) (۱۵ ص) + پروگنوز فرد (۷ ص)", "shortTopic": "فیزیولوژی جلد ۳ (ص ۱۷ تا ۳۱)", "pages": 15, "progPages": 7, "videoMinRaw": 50, "difficulty": "heavy", "durationMin": 165}, {"id": "d24_t4", "block": "بلوک ۳ (عصر)", "subject": "بیوشیمی", "subjectKey": "biochemistry", "title": "فیلم هورمون – بخش ۳ و اتمام (۲۰ دقیقه روی دور ۲x) + سیب سبز (ص ۱۴۱ تا ۱۴۶ — ۶ ص) + پروگنوز فرد (۳ ص)", "shortTopic": "بیوشیمی ص ۱۴۱ تا ۱۴۶", "pages": 6, "progPages": 3, "videoMinRaw": 30, "difficulty": "medium", "durationMin": 95}, {"id": "d24_t5", "block": "بلوک ۴ (شب – قفل حافظه)", "subject": "مرور فاصله‌دار", "subjectKey": "review", "title": "مرور ۲۴ ساعته تیترها و فلش‌کارت‌های دیروز + ۱۰ تست نشان‌دار (زرد و قرمز)", "shortTopic": "قفل حافظه شبانه و فلش‌کارت", "pages": 0, "progPages": 0, "videoMinRaw": 0, "difficulty": "light", "durationMin": 45}]}, {"day": 25, "week": 4, "isFriday": false, "label": "روز ۲۵ — روز مطالعه فعال #۲۲", "summary": "آناتومی (۱۲ ص) • جنین (۶ ص) • فیزیولوژی (۱۵ ص) • بیوشیمی (۶ ص)", "tasks": [{"id": "d25_t1", "block": "بلوک ۱ – بخش اول (صبح)", "subject": "آناتومی", "subjectKey": "anatomy", "title": "آناتومی سیب سبز: جلد سر و گردن (ص ۵۳ تا ۶۴) (۱۲ ص) + پروگنوز فرد (۴ ص)", "shortTopic": "آناتومی جلد سر و گردن (ص ۵۳ تا ۶۴)", "pages": 12, "progPages": 4, "videoMinRaw": 0, "difficulty": "heavy", "durationMin": 125}, {"id": "d25_t2", "block": "بلوک ۱ – بخش دوم (صبح)", "subject": "جنین‌شناسی", "subjectKey": "embryology", "title": "جنین‌شناسی سیب سبز: ص ۶۴ تا ۶۹ (۶ ص) + پروگنوز فرد (۲ ص)", "shortTopic": "جنین‌شناسی ص ۶۴ تا ۶۹", "pages": 6, "progPages": 2, "videoMinRaw": 0, "difficulty": "medium", "durationMin": 55}, {"id": "d25_t3", "block": "بلوک ۲ (ظهر)", "subject": "فیزیولوژی", "subjectKey": "physiology", "title": "فیلم منتخب فیزیولوژی (۳۰ دقیقه واقعی روی ۲x) + سیب سبز جلد ۳ (ص ۳۲ تا ۴۶) (۱۵ ص) + پروگنوز فرد (۷ ص)", "shortTopic": "فیزیولوژی جلد ۳ (ص ۳۲ تا ۴۶)", "pages": 15, "progPages": 7, "videoMinRaw": 50, "difficulty": "heavy", "durationMin": 165}, {"id": "d25_t4", "block": "بلوک ۳ (عصر)", "subject": "بیوشیمی", "subjectKey": "biochemistry", "title": "مطالعه مستقیم سیب سبز (بدون فیلم) + نقشه مسیر + سیب سبز (ص ۱۴۷ تا ۱۵۲ — ۶ ص) + پروگنوز فرد (۳ ص)", "shortTopic": "بیوشیمی ص ۱۴۷ تا ۱۵۲", "pages": 6, "progPages": 3, "videoMinRaw": 0, "difficulty": "medium", "durationMin": 95}, {"id": "d25_t5", "block": "بلوک ۴ (شب – قفل حافظه)", "subject": "مرور فاصله‌دار", "subjectKey": "review", "title": "مرور ۲۴ ساعته تیترها و فلش‌کارت‌های دیروز + ۱۰ تست نشان‌دار (زرد و قرمز)", "shortTopic": "قفل حافظه شبانه و فلش‌کارت", "pages": 0, "progPages": 0, "videoMinRaw": 0, "difficulty": "light", "durationMin": 45}]}, {"day": 26, "week": 4, "isFriday": false, "label": "روز ۲۶ — روز مطالعه فعال #۲۳", "summary": "آناتومی (۱۲ ص) • بافت (۹ ص) • فیزیولوژی (۱۵ ص) • بیوشیمی (۶ ص)", "tasks": [{"id": "d26_t1", "block": "بلوک ۱ – بخش اول (صبح)", "subject": "آناتومی", "subjectKey": "anatomy", "title": "آناتومی سیب سبز: جلد سر و گردن (ص ۶۵ تا ۷۶) (۱۲ ص) + پروگنوز فرد (۴ ص)", "shortTopic": "آناتومی جلد سر و گردن (ص ۶۵ تا ۷۶)", "pages": 12, "progPages": 4, "videoMinRaw": 0, "difficulty": "heavy", "durationMin": 125}, {"id": "d26_t2", "block": "بلوک ۱ – بخش دوم (صبح)", "subject": "بافت‌شناسی", "subjectKey": "histology", "title": "بافت‌شناسی سیب سبز: ص ۱۰۰ تا ۱۰۸ (۹ ص) + پروگنوز فرد (۳ ص)", "shortTopic": "بافت‌شناسی ص ۱۰۰ تا ۱۰۸", "pages": 9, "progPages": 3, "videoMinRaw": 0, "difficulty": "medium", "durationMin": 65}, {"id": "d26_t3", "block": "بلوک ۲ (ظهر)", "subject": "فیزیولوژی", "subjectKey": "physiology", "title": "فیلم منتخب فیزیولوژی (۳۰ دقیقه واقعی روی ۲x) + سیب سبز جلد ۳ (ص ۴۷ تا ۶۱) (۱۵ ص) + پروگنوز فرد (۷ ص)", "shortTopic": "فیزیولوژی جلد ۳ (ص ۴۷ تا ۶۱)", "pages": 15, "progPages": 7, "videoMinRaw": 50, "difficulty": "heavy", "durationMin": 165}, {"id": "d26_t4", "block": "بلوک ۳ (عصر)", "subject": "بیوشیمی", "subjectKey": "biochemistry", "title": "مطالعه مستقیم سیب سبز (بدون فیلم) + فلش‌کارت آنزیم‌ها + سیب سبز (ص ۱۵۳ تا ۱۵۸ — ۶ ص) + پروگنوز فرد (۳ ص)", "shortTopic": "بیوشیمی ص ۱۵۳ تا ۱۵۸", "pages": 6, "progPages": 3, "videoMinRaw": 0, "difficulty": "medium", "durationMin": 95}, {"id": "d26_t5", "block": "بلوک ۴ (شب – قفل حافظه)", "subject": "مرور فاصله‌دار", "subjectKey": "review", "title": "مرور ۲۴ ساعته تیترها و فلش‌کارت‌های دیروز + ۱۰ تست نشان‌دار (زرد و قرمز)", "shortTopic": "قفل حافظه شبانه و فلش‌کارت", "pages": 0, "progPages": 0, "videoMinRaw": 0, "difficulty": "light", "durationMin": 45}]}, {"day": 27, "week": 4, "isFriday": false, "label": "روز ۲۷ — روز مطالعه فعال #۲۴", "summary": "آناتومی (۱۲ ص) • جنین (۶ ص) • فیزیولوژی (۱۵ ص) • بیوشیمی (۶ ص)", "tasks": [{"id": "d27_t1", "block": "بلوک ۱ – بخش اول (صبح)", "subject": "آناتومی", "subjectKey": "anatomy", "title": "آناتومی سیب سبز: جلد سر و گردن (ص ۷۷ تا ۸۸) (۱۲ ص) + پروگنوز فرد (۴ ص)", "shortTopic": "آناتومی جلد سر و گردن (ص ۷۷ تا ۸۸)", "pages": 12, "progPages": 4, "videoMinRaw": 0, "difficulty": "heavy", "durationMin": 125}, {"id": "d27_t2", "block": "بلوک ۱ – بخش دوم (صبح)", "subject": "جنین‌شناسی", "subjectKey": "embryology", "title": "جنین‌شناسی سیب سبز: ص ۷۰ تا ۷۵ (۶ ص) + پروگنوز فرد (۲ ص)", "shortTopic": "جنین‌شناسی ص ۷۰ تا ۷۵", "pages": 6, "progPages": 2, "videoMinRaw": 0, "difficulty": "medium", "durationMin": 55}, {"id": "d27_t3", "block": "بلوک ۲ (ظهر)", "subject": "فیزیولوژی", "subjectKey": "physiology", "title": "فیلم منتخب فیزیولوژی (۳۰ دقیقه واقعی روی ۲x) + سیب سبز جلد ۳ (ص ۶۲ تا ۷۶) (۱۵ ص) + پروگنوز فرد (۷ ص)", "shortTopic": "فیزیولوژی جلد ۳ (ص ۶۲ تا ۷۶)", "pages": 15, "progPages": 7, "videoMinRaw": 50, "difficulty": "heavy", "durationMin": 165}, {"id": "d27_t4", "block": "بلوک ۳ (عصر)", "subject": "بیوشیمی", "subjectKey": "biochemistry", "title": "مطالعه مستقیم سیب سبز (بدون فیلم) + مرور جداول + سیب سبز (ص ۱۵۹ تا ۱۶۴ — ۶ ص) + پروگنوز فرد (۳ ص)", "shortTopic": "بیوشیمی ص ۱۵۹ تا ۱۶۴", "pages": 6, "progPages": 3, "videoMinRaw": 0, "difficulty": "medium", "durationMin": 95}, {"id": "d27_t5", "block": "بلوک ۴ (شب – قفل حافظه)", "subject": "مرور فاصله‌دار", "subjectKey": "review", "title": "مرور ۲۴ ساعته تیترها و فلش‌کارت‌های دیروز + ۱۰ تست نشان‌دار (زرد و قرمز)", "shortTopic": "قفل حافظه شبانه و فلش‌کارت", "pages": 0, "progPages": 0, "videoMinRaw": 0, "difficulty": "light", "durationMin": 45}]}, {"day": 28, "week": 4, "isFriday": true, "label": "جمعه هفته ۴ — جبرانی، مرور تجمیعی و آزمونک ۶۰ تستی", "summary": "نیمه اول سر و گردن، شروع فیزیو جلد ۳، هورمون‌های بیوشیمی", "tasks": [{"id": "d28_t1", "block": "بلوک ۱ (صبح – ۲ ساعت)", "subject": "جبرانی", "subjectKey": "review", "title": "تکمیل عقب‌افتادگی‌های احتمالی هفته (صفحات درسنامه یا تست‌های باقی‌مانده)", "shortTopic": "جبران عقب‌افتادگی‌های هفته", "pages": 0, "progPages": 0, "videoMinRaw": 0, "difficulty": "medium", "durationMin": 120}, {"id": "d28_t2", "block": "بلوک ۲ (قبل از ظهر – ۱ ساعت)", "subject": "مرور هفتگی", "subjectKey": "review", "title": "تورق سریع هایلایت‌ها، فلش‌کارت‌ها و تست‌های قرمز و زرد این هفته", "shortTopic": "مرور تجمیعی هفته ۴", "pages": 0, "progPages": 0, "videoMinRaw": 0, "difficulty": "light", "durationMin": 60}, {"id": "d28_t3", "block": "بلوک ۳ (ظهر – ۱.۵ تا ۲ ساعت)", "subject": "آزمونک", "subjectKey": "exam", "title": "آزمونک ۶۰ تستی زمان‌دار از مباحث هفته ۴ + تحلیل پاسخ‌نامه", "shortTopic": "آزمونک ۶۰ تستی هفته ۴", "pages": 0, "progPages": 0, "videoMinRaw": 0, "difficulty": "heavy", "durationMin": 75}, {"id": "d28_t4", "block": "عصر جمعه", "subject": "استراحت", "subjectKey": "rest", "title": "استراحت مطلق، ریکاوری ذهنی و دوری از کتاب برای شارژ کامل هفته بعد", "shortTopic": "استراحت و ریکاوری", "pages": 0, "progPages": 0, "videoMinRaw": 0, "difficulty": "light", "durationMin": 0}]}, {"day": 29, "week": 5, "isFriday": false, "label": "روز ۲۹ — روز مطالعه فعال #۲۵", "summary": "آناتومی (۱۲ ص) • بافت (۸ ص) • فیزیولوژی (۱۵ ص) • بیوشیمی (۶ ص)", "tasks": [{"id": "d29_t1", "block": "بلوک ۱ – بخش اول (صبح)", "subject": "آناتومی", "subjectKey": "anatomy", "title": "آناتومی سیب سبز: جلد سر و گردن (ص ۸۹ تا ۱۰۰) (۱۲ ص) + پروگنوز فرد (۴ ص)", "shortTopic": "آناتومی جلد سر و گردن (ص ۸۹ تا ۱۰۰)", "pages": 12, "progPages": 4, "videoMinRaw": 0, "difficulty": "heavy", "durationMin": 125}, {"id": "d29_t2", "block": "بلوک ۱ – بخش دوم (صبح)", "subject": "بافت‌شناسی", "subjectKey": "histology", "title": "بافت‌شناسی سیب سبز: ص ۱۰۹ تا ۱۱۶ (۸ ص) + پروگنوز فرد (۳ ص)", "shortTopic": "بافت‌شناسی ص ۱۰۹ تا ۱۱۶", "pages": 8, "progPages": 3, "videoMinRaw": 0, "difficulty": "medium", "durationMin": 65}, {"id": "d29_t3", "block": "بلوک ۲ (ظهر)", "subject": "فیزیولوژی", "subjectKey": "physiology", "title": "فیلم منتخب فیزیولوژی (۳۰ دقیقه واقعی روی ۲x) + سیب سبز جلد ۳ (ص ۷۷ تا ۹۱) (۱۵ ص) + پروگنوز فرد (۷ ص)", "shortTopic": "فیزیولوژی جلد ۳ (ص ۷۷ تا ۹۱)", "pages": 15, "progPages": 7, "videoMinRaw": 50, "difficulty": "heavy", "durationMin": 165}, {"id": "d29_t4", "block": "بلوک ۳ (عصر)", "subject": "بیوشیمی", "subjectKey": "biochemistry", "title": "نوکلئوتیدها و مولکولی – مطالعه مستقیم سیب سبز + سیب سبز (ص ۱۶۵ تا ۱۷۰ — ۶ ص) + پروگنوز فرد (۳ ص)", "shortTopic": "بیوشیمی ص ۱۶۵ تا ۱۷۰", "pages": 6, "progPages": 3, "videoMinRaw": 0, "difficulty": "medium", "durationMin": 95}, {"id": "d29_t5", "block": "بلوک ۴ (شب – قفل حافظه)", "subject": "مرور فاصله‌دار", "subjectKey": "review", "title": "مرور ۲۴ ساعته تیترها و فلش‌کارت‌های دیروز + ۱۰ تست نشان‌دار (زرد و قرمز)", "shortTopic": "قفل حافظه شبانه و فلش‌کارت", "pages": 0, "progPages": 0, "videoMinRaw": 0, "difficulty": "light", "durationMin": 45}]}, {"day": 30, "week": 5, "isFriday": false, "label": "روز ۳۰ — روز مطالعه فعال #۲۶", "summary": "آناتومی (۱۲ ص) • جنین (۶ ص) • فیزیولوژی (۱۵ ص) • بیوشیمی (۶ ص)", "tasks": [{"id": "d30_t1", "block": "بلوک ۱ – بخش اول (صبح)", "subject": "آناتومی", "subjectKey": "anatomy", "title": "آناتومی سیب سبز: جلد سر و گردن (ص ۱۰۱ تا ۱۱۲) (۱۲ ص) + پروگنوز فرد (۴ ص)", "shortTopic": "آناتومی جلد سر و گردن (ص ۱۰۱ تا ۱۱۲)", "pages": 12, "progPages": 4, "videoMinRaw": 0, "difficulty": "heavy", "durationMin": 125}, {"id": "d30_t2", "block": "بلوک ۱ – بخش دوم (صبح)", "subject": "جنین‌شناسی", "subjectKey": "embryology", "title": "جنین‌شناسی سیب سبز: ص ۷۶ تا ۸۱ (۶ ص) + پروگنوز فرد (۲ ص)", "shortTopic": "جنین‌شناسی ص ۷۶ تا ۸۱", "pages": 6, "progPages": 2, "videoMinRaw": 0, "difficulty": "medium", "durationMin": 55}, {"id": "d30_t3", "block": "بلوک ۲ (ظهر)", "subject": "فیزیولوژی", "subjectKey": "physiology", "title": "فیلم منتخب فیزیولوژی (۳۰ دقیقه واقعی روی ۲x) + سیب سبز جلد ۳ (ص ۹۲ تا ۱۰۶) (۱۵ ص) + پروگنوز فرد (۷ ص)", "shortTopic": "فیزیولوژی جلد ۳ (ص ۹۲ تا ۱۰۶)", "pages": 15, "progPages": 7, "videoMinRaw": 50, "difficulty": "heavy", "durationMin": 165}, {"id": "d30_t4", "block": "بلوک ۳ (عصر)", "subject": "بیوشیمی", "subjectKey": "biochemistry", "title": "نوکلئوتیدها و مولکولی – مطالعه مستقیم + تست آموزشی + سیب سبز (ص ۱۷۱ تا ۱۷۶ — ۶ ص) + پروگنوز فرد (۳ ص)", "shortTopic": "بیوشیمی ص ۱۷۱ تا ۱۷۶", "pages": 6, "progPages": 3, "videoMinRaw": 0, "difficulty": "medium", "durationMin": 95}, {"id": "d30_t5", "block": "بلوک ۴ (شب – قفل حافظه)", "subject": "مرور فاصله‌دار", "subjectKey": "review", "title": "مرور ۲۴ ساعته تیترها و فلش‌کارت‌های دیروز + ۱۰ تست نشان‌دار (زرد و قرمز)", "shortTopic": "قفل حافظه شبانه و فلش‌کارت", "pages": 0, "progPages": 0, "videoMinRaw": 0, "difficulty": "light", "durationMin": 45}]}, {"day": 31, "week": 5, "isFriday": false, "label": "روز ۳۱ — روز مطالعه فعال #۲۷", "summary": "آناتومی (۱۲ ص) • بافت (۸ ص) • فیزیولوژی (۱۵ ص) • بیوشیمی (۶ ص)", "tasks": [{"id": "d31_t1", "block": "بلوک ۱ – بخش اول (صبح)", "subject": "آناتومی", "subjectKey": "anatomy", "title": "آناتومی سیب سبز: جلد سر و گردن (ص ۱۱۳ تا ۱۲۴) (۱۲ ص) + پروگنوز فرد (۴ ص)", "shortTopic": "آناتومی جلد سر و گردن (ص ۱۱۳ تا ۱۲۴)", "pages": 12, "progPages": 4, "videoMinRaw": 0, "difficulty": "heavy", "durationMin": 125}, {"id": "d31_t2", "block": "بلوک ۱ – بخش دوم (صبح)", "subject": "بافت‌شناسی", "subjectKey": "histology", "title": "بافت‌شناسی سیب سبز: ص ۱۱۷ تا ۱۲۴ (۸ ص) + پروگنوز فرد (۳ ص)", "shortTopic": "بافت‌شناسی ص ۱۱۷ تا ۱۲۴", "pages": 8, "progPages": 3, "videoMinRaw": 0, "difficulty": "medium", "durationMin": 65}, {"id": "d31_t3", "block": "بلوک ۲ (ظهر)", "subject": "فیزیولوژی", "subjectKey": "physiology", "title": "فیلم منتخب فیزیولوژی (۳۰ دقیقه واقعی روی ۲x) + سیب سبز جلد ۳ (ص ۱۰۷ تا ۱۲۱) (۱۵ ص) + پروگنوز فرد (۶ ص)", "shortTopic": "فیزیولوژی جلد ۳ (ص ۱۰۷ تا ۱۲۱)", "pages": 15, "progPages": 6, "videoMinRaw": 50, "difficulty": "heavy", "durationMin": 165}, {"id": "d31_t4", "block": "بلوک ۳ (عصر)", "subject": "بیوشیمی", "subjectKey": "biochemistry", "title": "زیست‌شناسی مولکولی – مطالعه مستقیم + رمزگذاری + سیب سبز (ص ۱۷۷ تا ۱۸۲ — ۶ ص) + پروگنوز فرد (۳ ص)", "shortTopic": "بیوشیمی ص ۱۷۷ تا ۱۸۲", "pages": 6, "progPages": 3, "videoMinRaw": 0, "difficulty": "medium", "durationMin": 95}, {"id": "d31_t5", "block": "بلوک ۴ (شب – قفل حافظه)", "subject": "مرور فاصله‌دار", "subjectKey": "review", "title": "مرور ۲۴ ساعته تیترها و فلش‌کارت‌های دیروز + ۱۰ تست نشان‌دار (زرد و قرمز)", "shortTopic": "قفل حافظه شبانه و فلش‌کارت", "pages": 0, "progPages": 0, "videoMinRaw": 0, "difficulty": "light", "durationMin": 45}]}, {"day": 32, "week": 5, "isFriday": false, "label": "روز ۳۲ — روز مطالعه فعال #۲۸", "summary": "آناتومی (۱۲ ص) • جنین (۶ ص) • فیزیولوژی (۱۵ ص) • بیوشیمی (۶ ص)", "tasks": [{"id": "d32_t1", "block": "بلوک ۱ – بخش اول (صبح)", "subject": "آناتومی", "subjectKey": "anatomy", "title": "آناتومی سیب سبز: جلد سر و گردن (ص ۱۲۵ تا ۱۳۶) (۱۲ ص) + پروگنوز فرد (۴ ص)", "shortTopic": "آناتومی جلد سر و گردن (ص ۱۲۵ تا ۱۳۶)", "pages": 12, "progPages": 4, "videoMinRaw": 0, "difficulty": "heavy", "durationMin": 125}, {"id": "d32_t2", "block": "بلوک ۱ – بخش دوم (صبح)", "subject": "جنین‌شناسی", "subjectKey": "embryology", "title": "جنین‌شناسی سیب سبز: ص ۸۲ تا ۸۷ (۶ ص) + پروگنوز فرد (۲ ص)", "shortTopic": "جنین‌شناسی ص ۸۲ تا ۸۷", "pages": 6, "progPages": 2, "videoMinRaw": 0, "difficulty": "medium", "durationMin": 55}, {"id": "d32_t3", "block": "بلوک ۲ (ظهر)", "subject": "فیزیولوژی", "subjectKey": "physiology", "title": "فیلم منتخب فیزیولوژی (۳۰ دقیقه واقعی روی ۲x) + سیب سبز جلد ۳ (ص ۱۲۲ تا ۱۳۶) (۱۵ ص) + پروگنوز فرد (۶ ص)", "shortTopic": "فیزیولوژی جلد ۳ (ص ۱۲۲ تا ۱۳۶)", "pages": 15, "progPages": 6, "videoMinRaw": 50, "difficulty": "heavy", "durationMin": 165}, {"id": "d32_t4", "block": "بلوک ۳ (عصر)", "subject": "بیوشیمی", "subjectKey": "biochemistry", "title": "ویتامین‌های محلول در آب – مطالعه مستقیم + فلش‌کارت + سیب سبز (ص ۱۸۳ تا ۱۸۸ — ۶ ص) + پروگنوز فرد (۳ ص)", "shortTopic": "بیوشیمی ص ۱۸۳ تا ۱۸۸", "pages": 6, "progPages": 3, "videoMinRaw": 0, "difficulty": "medium", "durationMin": 95}, {"id": "d32_t5", "block": "بلوک ۴ (شب – قفل حافظه)", "subject": "مرور فاصله‌دار", "subjectKey": "review", "title": "مرور ۲۴ ساعته تیترها و فلش‌کارت‌های دیروز + ۱۰ تست نشان‌دار (زرد و قرمز)", "shortTopic": "قفل حافظه شبانه و فلش‌کارت", "pages": 0, "progPages": 0, "videoMinRaw": 0, "difficulty": "light", "durationMin": 45}]}, {"day": 33, "week": 5, "isFriday": false, "label": "روز ۳۳ — روز مطالعه فعال #۲۹", "summary": "آناتومی (۱۲ ص) • بافت (۸ ص) • فیزیولوژی (۱۵ ص) • بیوشیمی (۶ ص)", "tasks": [{"id": "d33_t1", "block": "بلوک ۱ – بخش اول (صبح)", "subject": "آناتومی", "subjectKey": "anatomy", "title": "آناتومی سیب سبز: جلد سر و گردن (ص ۱۳۷ تا ۱۴۸) (۱۲ ص) + پروگنوز فرد (۴ ص)", "shortTopic": "آناتومی جلد سر و گردن (ص ۱۳۷ تا ۱۴۸)", "pages": 12, "progPages": 4, "videoMinRaw": 0, "difficulty": "heavy", "durationMin": 125}, {"id": "d33_t2", "block": "بلوک ۱ – بخش دوم (صبح)", "subject": "بافت‌شناسی", "subjectKey": "histology", "title": "بافت‌شناسی سیب سبز: ص ۱۲۵ تا ۱۳۲ (۸ ص) + پروگنوز فرد (۳ ص)", "shortTopic": "بافت‌شناسی ص ۱۲۵ تا ۱۳۲", "pages": 8, "progPages": 3, "videoMinRaw": 0, "difficulty": "medium", "durationMin": 65}, {"id": "d33_t3", "block": "بلوک ۲ (ظهر)", "subject": "فیزیولوژی", "subjectKey": "physiology", "title": "فیلم منتخب فیزیولوژی (۳۰ دقیقه واقعی روی ۲x) + سیب سبز جلد ۳ (ص ۱۳۷ تا ۱۵۱) (۱۵ ص) + پروگنوز فرد (۶ ص)", "shortTopic": "فیزیولوژی جلد ۳ (ص ۱۳۷ تا ۱۵۱)", "pages": 15, "progPages": 6, "videoMinRaw": 50, "difficulty": "heavy", "durationMin": 165}, {"id": "d33_t4", "block": "بلوک ۳ (عصر)", "subject": "بیوشیمی", "subjectKey": "biochemistry", "title": "ویتامین‌های محلول در چربی و کوآنزیم‌ها – مطالعه مستقیم + سیب سبز (ص ۱۸۹ تا ۱۹۴ — ۶ ص) + پروگنوز فرد (۳ ص)", "shortTopic": "بیوشیمی ص ۱۸۹ تا ۱۹۴", "pages": 6, "progPages": 3, "videoMinRaw": 0, "difficulty": "medium", "durationMin": 95}, {"id": "d33_t5", "block": "بلوک ۴ (شب – قفل حافظه)", "subject": "مرور فاصله‌دار", "subjectKey": "review", "title": "مرور ۲۴ ساعته تیترها و فلش‌کارت‌های دیروز + ۱۰ تست نشان‌دار (زرد و قرمز)", "shortTopic": "قفل حافظه شبانه و فلش‌کارت", "pages": 0, "progPages": 0, "videoMinRaw": 0, "difficulty": "light", "durationMin": 45}]}, {"day": 34, "week": 5, "isFriday": false, "label": "روز ۳۴ — روز مطالعه فعال #۳۰", "summary": "آناتومی (۱۲ ص) • جنین (۶ ص) • فیزیولوژی (۱۵ ص) • بیوشیمی (۶ ص)", "tasks": [{"id": "d34_t1", "block": "بلوک ۱ – بخش اول (صبح)", "subject": "آناتومی", "subjectKey": "anatomy", "title": "آناتومی سیب سبز: جلد سر و گردن (ص ۱۴۹ تا ۱۶۰) (۱۲ ص) + پروگنوز فرد (۴ ص)", "shortTopic": "آناتومی جلد سر و گردن (ص ۱۴۹ تا ۱۶۰)", "pages": 12, "progPages": 4, "videoMinRaw": 0, "difficulty": "heavy", "durationMin": 125}, {"id": "d34_t2", "block": "بلوک ۱ – بخش دوم (صبح)", "subject": "جنین‌شناسی", "subjectKey": "embryology", "title": "جنین‌شناسی سیب سبز: ص ۸۸ تا ۹۳ (۶ ص) + پروگنوز فرد (۲ ص)", "shortTopic": "جنین‌شناسی ص ۸۸ تا ۹۳", "pages": 6, "progPages": 2, "videoMinRaw": 0, "difficulty": "medium", "durationMin": 55}, {"id": "d34_t3", "block": "بلوک ۲ (ظهر)", "subject": "فیزیولوژی", "subjectKey": "physiology", "title": "فیلم منتخب فیزیولوژی (۳۰ دقیقه واقعی روی ۲x) + سیب سبز جلد ۳ (ص ۱۵۲ تا ۱۶۶) (۱۵ ص) + پروگنوز فرد (۶ ص)", "shortTopic": "فیزیولوژی جلد ۳ (ص ۱۵۲ تا ۱۶۶)", "pages": 15, "progPages": 6, "videoMinRaw": 50, "difficulty": "heavy", "durationMin": 165}, {"id": "d34_t4", "block": "بلوک ۳ (عصر)", "subject": "بیوشیمی", "subjectKey": "biochemistry", "title": "جمع‌بندی نهایی بیوشیمی و مرور جداول مکمل سیب سبز + سیب سبز (ص ۱۹۵ تا ۲۰۰ — ۶ ص) + پروگنوز فرد (۳ ص)", "shortTopic": "بیوشیمی ص ۱۹۵ تا ۲۰۰", "pages": 6, "progPages": 3, "videoMinRaw": 0, "difficulty": "medium", "durationMin": 95}, {"id": "d34_t5", "block": "بلوک ۴ (شب – قفل حافظه)", "subject": "مرور فاصله‌دار", "subjectKey": "review", "title": "مرور ۲۴ ساعته تیترها و فلش‌کارت‌های دیروز + ۱۰ تست نشان‌دار (زرد و قرمز)", "shortTopic": "قفل حافظه شبانه و فلش‌کارت", "pages": 0, "progPages": 0, "videoMinRaw": 0, "difficulty": "light", "durationMin": 45}]}, {"day": 35, "week": 5, "isFriday": true, "label": "جمعه هفته ۵ — آزمون جامع میان‌دوره‌ای ۱۱۰ تستی (فتح فاز ۱)", "summary": "سنجش کل ۳ درس اصلی (تشریح، فیزیولوژی، بیوشیمی) و تحلیل کارنامه برای ورود به موج دوم", "tasks": [{"id": "d35_t1", "block": "بلوک ۱ (صبح – ۲ ساعت)", "subject": "جبرانی", "subjectKey": "review", "title": "تکمیل عقب‌افتادگی‌های احتمالی هفته (صفحات درسنامه یا تست‌های باقی‌مانده)", "shortTopic": "جبران عقب‌افتادگی‌های هفته", "pages": 0, "progPages": 0, "videoMinRaw": 0, "difficulty": "medium", "durationMin": 120}, {"id": "d35_t2", "block": "بلوک ۲ (قبل از ظهر – ۱ ساعت)", "subject": "مرور هفتگی", "subjectKey": "review", "title": "تورق سریع هایلایت‌ها، فلش‌کارت‌ها و تست‌های قرمز و زرد این هفته", "shortTopic": "مرور تجمیعی هفته ۵", "pages": 0, "progPages": 0, "videoMinRaw": 0, "difficulty": "light", "durationMin": 60}, {"id": "d35_t3", "block": "بلوک ۳ (ظهر – ۱.۵ تا ۲ ساعت)", "subject": "آزمونک", "subjectKey": "exam", "title": "آزمون جامع میان‌دوره‌ای ۱۱۰ تستی زمان‌دار + تحلیل خط‌به‌خط کارنامه", "shortTopic": "آزمون جامع ۱۱۰ تستی فاز ۱", "pages": 0, "progPages": 0, "videoMinRaw": 0, "difficulty": "heavy", "durationMin": 120}, {"id": "d35_t4", "block": "عصر جمعه", "subject": "استراحت", "subjectKey": "rest", "title": "استراحت مطلق، ریکاوری ذهنی و دوری از کتاب برای شارژ کامل هفته بعد", "shortTopic": "استراحت و ریکاوری", "pages": 0, "progPages": 0, "videoMinRaw": 0, "difficulty": "light", "durationMin": 0}]}];
+
+    const SUBJECT_TOTALS = {
+      anatomy: { name: 'آناتومی', pages: 375, color: '#dc2626' },
+      histology: { name: 'بافت‌شناسی', pages: 132, color: '#db2777' },
+      embryology: { name: 'جنین‌شناسی', pages: 93, color: '#7c3aed' },
+      physiology: { name: 'فیزیولوژی', pages: 455, color: '#2563eb' },
+      biochemistry: { name: 'بیوشیمی', pages: 200, color: '#0d9488' }
+    };
+
+    const STORAGE_KEY = 'oloom_payeh_phase1_v1';
+
+    let state = {
+      checked: {},
+      notes: {},
+      dayStatus: {},
+      activeDay: 1,
+      theme: 'light',
+      archives: [],
+      customOutputChecked: {}
+    };
+
+    let currentWeekFilter = 1;
+    let lastGeneratedPlan = null;
+
+    function toFa(num) {
+      return String(num).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+    }
+
+    function formatFaNumber(n) {
+      return toFa(Number(n).toLocaleString('en-US'));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed };
+        }
+      } catch (e) {
+        console.error('Failed to load state', e);
+      }
+      applyTheme();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.error('Failed to save state', e);
+      }
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      const btn = document.getElementById('themeBtn');
+      if (btn) btn.textContent = state.theme === 'dark' ? '☀️ حالت روز' : '🌙 حالت شب';
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      saveState();
+    }
+
+    function populateDaySelector() {
+      const sel = document.getElementById('currentDaySelect');
+      sel.innerHTML = SCHEDULE.map(d =>
+        `<option value="${d.day}" ${d.day == state.activeDay ? 'selected' : ''}>روز ${toFa(d.day)} ${d.isFriday ? '(جمعه)' : ''}</option>`
+      ).join('');
+      document.getElementById('plannerDayLabel').textContent = toFa(state.activeDay);
+    }
+
+    function changeActiveDay(val) {
+      state.activeDay = parseInt(val, 10);
+      saveState();
+      document.getElementById('plannerDayLabel').textContent = toFa(state.activeDay);
+      renderStats();
+      renderRadar();
+      renderDays();
+    }
+
+    function scrollToActiveDay() {
+      const targetWeek = Math.ceil(state.activeDay / 7);
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      setWeekFilter(targetWeek, tabBtns[targetWeek - 1]);
+      setTimeout(() => {
+        const card = document.getElementById('day-card-' + state.activeDay);
+        if (card) {
+          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          const body = card.querySelector('.day-body');
+          if (body) body.classList.remove('collapsed');
+        }
+      }, 80);
+    }
+
+    function jumpToPlanner() {
+      document.getElementById('interactivePlanner').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function renderStats() {
+      let totalTasks = 0, doneTasks = 0;
+      let donePages = 0, totalPages = 1255;
+      let doneProg = 0, totalProg = 537;
+      let completedDays = 0;
+
+      const subjDone = { anatomy: 0, histology: 0, embryology: 0, physiology: 0, biochemistry: 0 };
+
+      SCHEDULE.forEach(d => {
+        let dayAllDone = true;
+        d.tasks.forEach(t => {
+          totalTasks++;
+          if (state.checked[t.id]) {
+            doneTasks++;
+            donePages += (t.pages || 0);
+            doneProg += (t.progPages || 0);
+            if (subjDone.hasOwnProperty(t.subjectKey)) {
+              subjDone[t.subjectKey] += (t.pages || 0);
+            }
+          } else {
+            dayAllDone = false;
+          }
+        });
+        if (dayAllDone) completedDays++;
+      });
+
+      const taskPct = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
+      const pagesPct = Math.round((donePages / totalPages) * 100);
+      const progPct = Math.round((doneProg / totalProg) * 100);
+      const daysPct = Math.round((completedDays / 35) * 100);
+      const remExam = Math.max(0, 74 - (state.activeDay - 1));
+
+      document.getElementById('overallPctBadge').textContent = toFa(taskPct) + '٪';
+      document.getElementById('overallTasksStat').textContent = `${formatFaNumber(doneTasks)} از ${formatFaNumber(totalTasks)}`;
+      document.getElementById('overallBar').style.width = taskPct + '%';
+
+      document.getElementById('pagesPctBadge').textContent = toFa(pagesPct) + '٪';
+      document.getElementById('pagesStat').textContent = `${formatFaNumber(donePages)} از ${formatFaNumber(totalPages)}`;
+      document.getElementById('pagesBar').style.width = pagesPct + '%';
+
+      document.getElementById('progPctBadge').textContent = toFa(progPct) + '٪';
+      document.getElementById('progStat').textContent = `${formatFaNumber(doneProg)} از ${formatFaNumber(totalProg)}`;
+      document.getElementById('progBar').style.width = progPct + '%';
+
+      document.getElementById('daysDoneBadge').textContent = `${toFa(completedDays)} از ۳۵`;
+      document.getElementById('remainingExamDays').textContent = `${toFa(remExam)} روز تا آزمون`;
+      document.getElementById('activeDayText').textContent = `روز فعال فعلی: روز ${toFa(state.activeDay)} از ۳۵ (فاز ۱)`;
+      document.getElementById('daysBar').style.width = daysPct + '%';
+
+      // Subject mini-bars
+      const sbContainer = document.getElementById('subjectBars');
+      sbContainer.innerHTML = Object.entries(SUBJECT_TOTALS).map(([key, info]) => {
+        const done = subjDone[key] || 0;
+        const pct = Math.min(100, Math.round((done / info.pages) * 100));
+        return `
+          <div class="subj-mini">
+            <div class="subj-mini-head">
+              <span>${info.name}</span>
+              <span style="color:${info.color}">${toFa(pct)}٪</span>
+            </div>
+            <div style="font-size:0.75rem; color:var(--text-muted);">${formatFaNumber(done)} از ${formatFaNumber(info.pages)} صفحه</div>
+            <div class="progress-track" style="height:6px; margin-top:6px;">
+              <div class="progress-fill" style="width:${pct}%; background:${info.color};"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderRadar() {
+      const cur = state.activeDay;
+      const intervals = [
+        { offset: 1, title: 'مرور ۲۴ ساعته (دیروز)' },
+        { offset: 3, title: 'مرور ۳ روزه (تثبیت اول)' },
+        { offset: 7, title: 'مرور ۷ روزه (هفته قبل)' },
+        { offset: 21, title: 'مرور ۲۱ روزه (حافظه بلندمدت)' }
+      ];
+      const container = document.getElementById('radarPills');
+      container.innerHTML = intervals.map(item => {
+        const target = cur - item.offset;
+        if (target < 1) {
+          return `
+            <div class="radar-pill">
+              <strong>${item.title}</strong>
+              <span style="color:var(--text-muted)">هنوز موعدی ثبت نشده (از روز ${toFa(item.offset + 1)} فعال می‌شود)</span>
+            </div>
+          `;
+        }
+        const dObj = SCHEDULE.find(x => x.day === target);
+        return `
+          <div class="radar-pill">
+            <strong>${item.title} ← روز ${toFa(target)}</strong>
+            <div>${dObj ? dObj.summary : ''}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setWeekFilter(weekNum, btnEl) {
+      currentWeekFilter = weekNum;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      renderDays();
+    }
+
+    function toggleTask(taskId) {
+      state.checked[taskId] = !state.checked[taskId];
+      saveState();
+      renderStats();
+      renderDays();
+    }
+
+    function updateNote(day, val) {
+      state.notes[day] = val;
+      saveState();
+    }
+
+    function setDayStatus(day, status) {
+      state.dayStatus[day] = state.dayStatus[day] === status ? '' : status;
+      saveState();
+      renderDays();
+    }
+
+    function toggleDayCollapse(day) {
+      const el = document.getElementById('day-body-' + day);
+      if (el) el.classList.toggle('collapsed');
+    }
+
+    function renderDays() {
+      const container = document.getElementById('daysList');
+      const statusF = document.getElementById('statusFilter').value;
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = SCHEDULE.filter(d => {
+        if (currentWeekFilter !== 0 && d.week !== currentWeekFilter) return false;
+        const doneCount = d.tasks.filter(t => state.checked[t.id]).length;
+        const allDone = doneCount === d.tasks.length;
+
+        if (statusF === 'pending' && allDone) return false;
+        if (statusF === 'done' && !allDone) return false;
+        if (statusF === 'needs_review') {
+          const st = state.dayStatus[d.day];
+          if (st !== 'review' && st !== 'behind') return false;
+        }
+
+        if (query) {
+          const hay = (d.label + ' ' + d.summary + ' ' + d.tasks.map(t => t.title).join(' ') + ' ' + (state.notes[d.day] || '')).toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card" style="text-align:center; color:var(--text-muted); padding:28px;">هیچ روزی با این فیلتر پیدا نشد.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(d => {
+        const doneCount = d.tasks.filter(t => state.checked[t.id]).length;
+        const pct = Math.round((doneCount / d.tasks.length) * 100);
+        const allDone = doneCount === d.tasks.length;
+        const isCurrent = d.day === state.activeDay;
+        const st = state.dayStatus[d.day] || '';
+
+        const cardClasses = [
+          'day-card',
+          isCurrent ? 'active-day' : '',
+          d.isFriday ? 'friday-card' : '',
+          allDone ? 'completed-day' : ''
+        ].join(' ');
+
+        const shouldCollapse = currentWeekFilter === 0 && !isCurrent && allDone;
+
+        const tasksHtml = d.tasks.map(t => {
+          const isDone = !!state.checked[t.id];
+          return `
+            <label class="task-item ${isDone ? 'done' : ''}">
+              <input type="checkbox" class="task-checkbox" ${isDone ? 'checked' : ''} onchange="toggleTask('${t.id}')" />
+              <div class="task-content">
+                <div class="task-meta">
+                  <span class="badge badge-${t.subjectKey}">${t.subject}</span>
+                  <span class="block-time">${t.block}</span>
+                </div>
+                <div class="task-text">${t.title}</div>
+              </div>
+            </label>
+          `;
+        }).join('');
+
+        return `
+          <article class="${cardClasses}" id="day-card-${d.day}">
+            <div class="day-head" onclick="toggleDayCollapse(${d.day})">
+              <div class="day-head-right">
+                <span class="day-num-badge">روز ${toFa(d.day)}</span>
+                <div>
+                  <div class="day-title">${d.label} ${isCurrent ? '⭐' : ''}</div>
+                  <div class="day-summary">${d.summary}</div>
+                </div>
+              </div>
+              <div class="day-head-left">
+                <span class="day-pct">${toFa(doneCount)}/${toFa(d.tasks.length)} (${toFa(pct)}٪)</span>
+                <button class="btn btn-outline btn-sm" onclick="event.stopPropagation(); loadDayToPlanner(${d.day}); jumpToPlanner();" title="ارسال این روز به بخش تعاملی">⚡ برنامه‌ساز</button>
+              </div>
+            </div>
+            <div class="day-body ${shouldCollapse ? 'collapsed' : ''}" id="day-body-${d.day}">
+              ${tasksHtml}
+              <div class="day-footer">
+                <div class="day-note-wrap">
+                  <input type="text" placeholder="یادداشت امروز (نکات فرار، صفحه توقف، تعداد غلط‌های پروگنوز...)" value="${(state.notes[d.day] || '').replace(/"/g, '&quot;')}" onchange="updateNote(${d.day}, this.value)" />
+                </div>
+                <div class="status-group">
+                  <button class="status-pill ${st === 'good' ? 'selected-good' : ''}" onclick="setDayStatus(${d.day}, 'good')">🟢 تسلط عالی</button>
+                  <button class="status-pill ${st === 'review' ? 'selected-review' : ''}" onclick="setDayStatus(${d.day}, 'review')">🟡 نیاز به مرور</button>
+                  <button class="status-pill ${st === 'behind' ? 'selected-behind' : ''}" onclick="setDayStatus(${d.day}, 'behind')">🔴 عقب‌افتاده</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /* ================= INTERACTIVE DAILY PLANNER ================= */
+
+    function getPersianDateOffset(daysOffset) {
+      const d = new Date();
+      d.setDate(d.getDate() + daysOffset);
+      try {
+        return new Intl.DateTimeFormat('fa-IR', { weekday: 'long', day: 'numeric', month: 'long' }).format(d);
+      } catch (e) {
+        return toFa(daysOffset) + ' روز بعد';
+      }
+    }
+
+    function addTopicRow(preset = null) {
+      const container = document.getElementById('topicRows');
+      const row = document.createElement('div');
+      row.className = 'topic-row';
+      const subj = preset?.subject || 'آناتومی';
+      const topic = preset?.topic || '';
+      const pages = preset?.pages ?? '';
+      const prog = preset?.prog ?? '';
+      const vid = preset?.vid ?? '';
+      const diff = preset?.difficulty || 'medium';
+
+      row.innerHTML = `
+        <select class="p-subj">
+          <option value="آناتومی" ${subj === 'آناتومی' ? 'selected' : ''}>آناتومی</option>
+          <option value="بافت‌شناسی" ${subj === 'بافت‌شناسی' ? 'selected' : ''}>بافت‌شناسی</option>
+          <option value="جنین‌شناسی" ${subj === 'جنین‌شناسی' ? 'selected' : ''}>جنین‌شناسی</option>
+          <option value="فیزیولوژی" ${subj === 'فیزیولوژی' ? 'selected' : ''}>فیزیولوژی</option>
+          <option value="بیوشیمی" ${subj === 'بیوشیمی' ? 'selected' : ''}>بیوشیمی</option>
+          <option value="مرور / سایر" ${!['آناتومی','بافت‌شناسی','جنین‌شناسی','فیزیولوژی','بیوشیمی'].includes(subj) ? 'selected' : ''}>مرور / سایر</option>
+        </select>
+        <input type="text" class="p-topic col-span-2" placeholder="عنوان مبحث (مثلاً: شبکه بازویی / گلیکولیز)" value="${topic.replace(/"/g, '&quot;')}" />
+        <input type="number" class="p-pages" placeholder="ص درسنامه" min="0" value="${pages}" />
+        <input type="number" class="p-prog" placeholder="ص پروگنوز" min="0" value="${prog}" />
+        <input type="number" class="p-vid" placeholder="دقه فیلم" min="0" value="${vid}" />
+        <select class="p-diff">
+          <option value="heavy" ${diff === 'heavy' ? 'selected' : ''}>سنگین (صبح)</option>
+          <option value="medium" ${diff === 'medium' ? 'selected' : ''}>متوسط (ظهر)</option>
+          <option value="light" ${diff === 'light' ? 'selected' : ''}>سبک (عصر)</option>
+        </select>
+        <button class="btn btn-danger btn-sm" onclick="this.parentElement.remove()" title="حذف ردیف">✕</button>
+      `;
+      container.appendChild(row);
+    }
+
+    function clearPlannerRows() {
+      document.getElementById('topicRows').innerHTML = '';
+      addTopicRow();
+      addTopicRow();
+    }
+
+    function loadDayToPlanner(dayNum) {
+      const dayObj = SCHEDULE.find(d => d.day === dayNum);
+      if (!dayObj) return;
+      document.getElementById('planTitle').value = `برنامه روز ${toFa(dayObj.day)} — ${getPersianDateOffset(0)}`;
+      const container = document.getElementById('topicRows');
+      container.innerHTML = '';
+      dayObj.tasks.forEach(t => {
+        if (t.subjectKey === 'rest' || t.id.endsWith('_t5')) return;
+        addTopicRow({
+          subject: t.subject,
+          topic: t.shortTopic || t.title,
+          pages: t.pages || '',
+          prog: t.progPages || '',
+          vid: t.videoMinRaw || '',
+          difficulty: t.difficulty || 'medium'
+        });
+      });
+      showToast(`مباحث روز ${toFa(dayObj.day)} در برنامه‌ساز بارگذاری شد`);
+    }
+
+    function minutesToTimeStr(totalMin) {
+      const h = Math.floor(totalMin / 60) % 24;
+      const m = totalMin % 60;
+      return `${toFa(String(h).padStart(2, '0'))}:${toFa(String(m).padStart(2, '0'))}`;
+    }
+
+    function estimateTaskMinutes(item) {
+      // Calibrated rates based on medical basic sciences speed:
+      // Textbook: Anatomy 7.5m/p, Physio 6.2m/p, Biochem 6.5m/p, Histo 5.5m/p, Embryo 5.5m/p, Other 5m/p
+      // Prognosis odd: ~6m/page (educational test + answer key analysis)
+      // Video at 2x real speed: raw * 0.58 (includes 15% pause/note-taking buffer)
+      const rateMap = {
+        'آناتومی': 7.5,
+        'فیزیولوژی': 6.2,
+        'بیوشیمی': 6.5,
+        'بافت‌شناسی': 5.5,
+        'جنین‌شناسی': 5.5,
+        'مرور / سایر': 5.0
+      };
+      const pRate = rateMap[item.subject] || 6.0;
+      const textMin = item.pages * pRate;
+      const progMin = item.prog * 6.0;
+      const vidMin = item.vid > 0 ? Math.round(item.vid * 0.58) : 0;
+      const total = Math.round(textMin + progMin + vidMin);
+      return {
+        total: total > 0 ? total : 45,
+        textMin: Math.round(textMin),
+        progMin: Math.round(progMin),
+        vidMin
+      };
+    }
+
+    function getSubjectBadgeClass(subj) {
+      const map = {
+        'آناتومی': 'anatomy',
+        'بافت‌شناسی': 'histology',
+        'جنین‌شناسی': 'embryology',
+        'فیزیولوژی': 'physiology',
+        'بیوشیمی': 'biochemistry'
+      };
+      return map[subj] || 'review';
+    }
+
+    function generateDailyOutput() {
+      const rows = Array.from(document.querySelectorAll('#topicRows .topic-row'));
+      const items = rows.map(r => ({
+        subject: r.querySelector('.p-subj').value,
+        topic: r.querySelector('.p-topic').value.trim(),
+        pages: parseFloat(r.querySelector('.p-pages').value) || 0,
+        prog: parseFloat(r.querySelector('.p-prog').value) || 0,
+        vid: parseFloat(r.querySelector('.p-vid').value) || 0,
+        difficulty: r.querySelector('.p-diff').value
+      })).filter(x => x.topic || x.pages > 0 || x.prog > 0 || x.vid > 0);
+
+      if (!items.length) {
+        showToast('لطفاً حداقل یک مبحث را در فرم وارد کنید');
+        return;
+      }
+
+      const title = document.getElementById('planTitle').value.trim() || `برنامه روزانه — ${getPersianDateOffset(0)}`;
+      const startTimeStr = document.getElementById('planStartTime').value || '08:00';
+      const [sh, sm] = startTimeStr.split(':').map(Number);
+      let cursorMin = sh * 60 + sm;
+
+      const maxHours = parseFloat(document.getElementById('planMaxHours').value) || 7.5;
+      const maxMin = Math.round(maxHours * 60);
+      const breakMin = parseInt(document.getElementById('planBreakStyle').value, 10) || 15;
+      const includeNightLock = document.getElementById('planIncludeNightLock').value === 'yes';
+
+      // Sort by cognitive load: heavy (morning) -> medium (midday) -> light (afternoon)
+      const orderWeight = { heavy: 1, medium: 2, light: 3 };
+      items.sort((a, b) => orderWeight[a.difficulty] - orderWeight[b.difficulty]);
+
+      const slots = [];
+      let totalStudyMin = 0;
+      let totalPages = 0;
+      let totalProg = 0;
+      let totalVidReal = 0;
+
+      items.forEach((item, idx) => {
+        const est = estimateTaskMinutes(item);
+        const startStr = minutesToTimeStr(cursorMin);
+        cursorMin += est.total;
+        const endStr = minutesToTimeStr(cursorMin);
+
+        totalStudyMin += est.total;
+        totalPages += item.pages;
+        totalProg += item.prog;
+        totalVidReal += est.vidMin;
+
+        const detailsParts = [];
+        if (item.vid > 0) detailsParts.push(`فیلم: ${toFa(est.vidMin)} دقه روی دور ۲x (خام ${toFa(item.vid)} دقه)`);
+        if (item.pages > 0) detailsParts.push(`درسنامه: ${toFa(item.pages)} ص`);
+        if (item.prog > 0) detailsParts.push(`پروگنوز فرد: ${toFa(item.prog)} ص`);
+
+        slots.push({
+          id: 'out_' + idx,
+          isBreak: false,
+          timeRange: `${startStr} تا ${endStr}`,
+          durationMin: est.total,
+          subject: item.subject,
+          badgeClass: getSubjectBadgeClass(item.subject),
+          topic: item.topic || `مطالعه ${item.subject}`,
+          meta: detailsParts.join(' • ') || 'مطالعه و مرور مفهومی'
+        });
+
+        if (idx < items.length - 1 || includeNightLock) {
+          const bStart = minutesToTimeStr(cursorMin);
+          cursorMin += breakMin;
+          const bEnd = minutesToTimeStr(cursorMin);
+          slots.push({
+            isBreak: true,
+            timeRange: `${bStart} تا ${bEnd}`,
+            text: `☕ استراحت کوتاه (${toFa(breakMin)} دقیقه) — نوشیدن آب و ریکاوری چشم`
+          });
+        }
+      });
+
+      if (includeNightLock) {
+        const nStart = minutesToTimeStr(cursorMin);
+        cursorMin += 45;
+        const nEnd = minutesToTimeStr(cursorMin);
+        totalStudyMin += 45;
+        slots.push({
+          id: 'out_night',
+          isBreak: false,
+          timeRange: `${nStart} تا ${nEnd}`,
+          durationMin: 45,
+          subject: 'قفل حافظه شبانه',
+          badgeClass: 'review',
+          topic: 'مرور ۲۴ ساعته تیترها و فلش‌کارت‌های دیروز + ۱۰ تست نشان‌دار',
+          meta: 'تثبیت حافظه بلندمدت قبل از خواب'
+        });
+      }
+
+      const totalHours = (totalStudyMin / 60).toFixed(1);
+      const diffMin = totalStudyMin - maxMin;
+
+      let capClass = 'capacity-ok';
+      let capMsg = `✅ برنامه متعادل و کاملاً قابل اجراست — مجموع مطالعه مفید: ${toFa(totalHours)} ساعت (سقف امروز: ${toFa(maxHours)} ساعت) | ${toFa(totalPages)} ص درسنامه + ${toFa(totalProg)} ص پروگنوز`;
+      if (diffMin > 0 && diffMin <= 45) {
+        capClass = 'capacity-tight';
+        capMsg = `⚠️ برنامه کمی فشرده است (${toFa(totalHours)} ساعت در برابر سقف ${toFa(maxHours)} ساعت — حدود ${toFa(diffMin)} دقیقه اضافه). توصیه: سرعت مرور پاسخ‌نامه تست‌های آسان را بالاتر ببرید.`;
+      } else if (diffMin > 45) {
+        capClass = 'capacity-over';
+        capMsg = `🚨 حجم واردشده ${toFa(diffMin)} دقیقه بیشتر از سقف امروز شماست (${toFa(totalHours)} ساعت)! پیشنهاد هوشمند: تست‌های پروگنوز آخرین مبحث را به ۲ ساعت جبرانی صبح جمعه منتقل کنید تا کیفیت یادگیری افت نکند.`;
+      }
+
+      const srDates = [
+        { label: 'مرور ۱ (۲۴ ساعته)', date: getPersianDateOffset(1), tip: 'تورق تیترها و فلش‌کارت‌ها (۲۰ دقیقه)' },
+        { label: 'مرور ۲ (۳ روز بعد)', date: getPersianDateOffset(3), tip: 'حل مجدد تست‌های قرمز امروز' },
+        { label: 'مرور ۳ (۷ روز بعد)', date: getPersianDateOffset(7), tip: 'آزمونک و مرور تجمیعی جمعه' },
+        { label: 'مرور ۴ (۲۱ روز بعد)', date: getPersianDateOffset(21), tip: 'تثبیت بلندمدت در آستانه فاز ۲' }
+      ];
+
+      lastGeneratedPlan = {
+        id: Date.now(),
+        title,
+        totalHours,
+        maxHours,
+        totalPages,
+        totalProg,
+        totalVidReal,
+        capClass,
+        capMsg,
+        slots,
+        srDates,
+        items
+      };
+
+      renderOutputBox(lastGeneratedPlan);
+      document.getElementById('outputBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function renderOutputBox(plan) {
+      const box = document.getElementById('outputBox');
+      box.classList.add('visible');
+
+      const banner = document.getElementById('capacityBanner');
+      banner.className = 'capacity-banner ' + plan.capClass;
+      banner.textContent = plan.capMsg;
+
+      const timeline = document.getElementById('outputTimeline');
+      timeline.innerHTML = plan.slots.map(s => {
+        if (s.isBreak) {
+          return `<div class="timeline-slot slot-break"><span class="slot-time">${s.timeRange}</span><span>${s.text}</span></div>`;
+        }
+        const checkKey = plan.id + '_' + s.id;
+        const checked = !!state.customOutputChecked[checkKey];
+        return `
+          <label class="timeline-slot" style="cursor:pointer; ${checked ? 'opacity:0.65;' : ''}">
+            <input type="checkbox" class="task-checkbox" ${checked ? 'checked' : ''} onchange="toggleCustomSlot('${checkKey}')" />
+            <span class="slot-time">${s.timeRange}</span>
+            <span class="badge badge-${s.badgeClass}">${s.subject}</span>
+            <div class="slot-details" style="${checked ? 'text-decoration:line-through;' : ''}">
+              <strong>${s.topic}</strong>
+              <div style="font-size:0.78rem; color:var(--text-muted);">${s.meta} • مدت برآوردی: ${toFa(s.durationMin)} دقیقه</div>
+            </div>
+          </label>
+        `;
+      }).join('');
+
+      document.getElementById('outputSrDates').innerHTML = plan.srDates.map(sr => `
+        <div class="sr-card">
+          <span>${sr.label}</span>
+          <strong>${sr.date}</strong>
+          <div style="font-size:0.74rem; color:var(--text-muted); margin-top:3px;">${sr.tip}</div>
+        </div>
+      `).join('');
+    }
+
+    function toggleCustomSlot(key) {
+      state.customOutputChecked[key] = !state.customOutputChecked[key];
+      saveState();
+      if (lastGeneratedPlan) renderOutputBox(lastGeneratedPlan);
+    }
+
+    function copyTextReport() {
+      if (!lastGeneratedPlan) return;
+      const p = lastGeneratedPlan;
+      const lines = [
+        `📌 ${p.title}`,
+        `⏱ مجموع برآوردی: ${toFa(p.totalHours)} ساعت | 📖 درسنامه: ${toFa(p.totalPages)} ص | 📝 پروگنوز: ${toFa(p.totalProg)} ص`,
+        `──────────────────`,
+        ...p.slots.filter(s => !s.isBreak).map(s => `▫️ [${s.timeRange}] ${s.subject} — ${s.topic} (${s.meta})`),
+        `──────────────────`,
+        `🔁 تقویم مرور فاصله‌دار مباحث امروز:`,
+        ...p.srDates.map(sr => `• ${sr.label}: ${sr.date}`)
+      ];
+      navigator.clipboard.writeText(lines.join('\n')).then(() => showToast('گزارش متنی تمیز کپی شد 📋'));
+    }
+
+    function copyAiPrompt() {
+      if (!lastGeneratedPlan) return;
+      const topicsList = lastGeneratedPlan.items.map(i => `- ${i.subject}: ${i.topic || 'مطالعه فصل'} (${toFa(i.pages)} ص درسنامه)`).join('\n');
+      const promptText = `من دانشجوی پزشکی هستم و برای آزمون علوم پایه آماده می‌شوم. مباحث امروز من این‌ها هستند:\n${topicsList}\n\nلطفاً برای هر مبحث:\n۱. مهم‌ترین نکات پرتکرار و تله‌های طراح آزمون علوم پایه را خیلی خلاصه و دقیق بگو.\n۲. برای نکات فرار و حفظی، رمز (Mnemonic) واقعا کاربردی و ماندگار بساز.\n۳. در پایان ۵ سوال چهارگزینه‌ای چالشی در سطح علوم پایه از همین مباحث طرح کن تا خودم را محک بزنم.`;
+      navigator.clipboard.writeText(promptText).then(() => showToast('پرامپت مطالعه برای AI کپی شد 🤖'));
+    }
+
+    function saveCurrentPlanToArchive() {
+      if (!lastGeneratedPlan) return;
+      state.archives = [lastGeneratedPlan, ...state.archives.filter(a => a.id !== lastGeneratedPlan.id)].slice(0, 30);
+      saveState();
+      renderArchives();
+      showToast('برنامه امروز در آرشیو ذخیره شد 💾');
+    }
+
+    function renderArchives() {
+      const list = document.getElementById('archiveItems');
+      document.getElementById('archiveCount').textContent = `${toFa(state.archives.length)} مورد`;
+      if (!state.archives.length) {
+        list.innerHTML = `<div style="font-size:0.82rem; color:var(--text-muted); margin-top:8px;">هنوز برنامه‌ای در آرشیو ذخیره نشده است.</div>`;
+        return;
+      }
+      list.innerHTML = state.archives.map((a, idx) => `
+        <div class="archive-item">
+          <div>
+            <strong>${a.title}</strong>
+            <div style="font-size:0.76rem; color:var(--text-muted);">${toFa(a.totalHours)} ساعت مطالعه • ${toFa(a.totalPages)} ص درسنامه • ${toFa(a.totalProg)} ص پروگنوز</div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-outline btn-sm" onclick="openArchivedPlan(${idx})">👁️ نمایش</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteArchivedPlan(${idx})">حذف</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openArchivedPlan(idx) {
+      lastGeneratedPlan = state.archives[idx];
+      if (lastGeneratedPlan) {
+        renderOutputBox(lastGeneratedPlan);
+        document.getElementById('outputBox').scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function deleteArchivedPlan(idx) {
+      state.archives.splice(idx, 1);
+      saveState();
+      renderArchives();
+      showToast('از آرشیو حذف شد');
+    }
+
+    /* ================= BACKUP & RESET ================= */
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `oloom-payeh-phase1-backup-day${state.activeDay}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('فایل بکاپ دانلود شد 💾');
+    }
+
+    function importBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const data = JSON.parse(e.target.result);
+          state = { ...state, ...data };
+          saveState();
+          initUI();
+          showToast('بکاپ با موفقیت بازیابی شد ✅');
+        } catch (err) {
+          showToast('فایل بکاپ نامعتبر است ❌');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetAll() {
+      if (!confirm('آیا مطمئن هستید؟ تمام تیک‌ها، یادداشت‌ها و آرشیو پاک خواهند شد.')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      state = { checked: {}, notes: {}, dayStatus: {}, activeDay: 1, theme: state.theme, archives: [], customOutputChecked: {} };
+      initUI();
+      showToast('همه اطلاعات ریست شد');
+    }
+
+    function initUI() {
+      applyTheme();
+      populateDaySelector();
+      renderStats();
+      renderRadar();
+      renderDays();
+      renderArchives();
+      if (!document.getElementById('topicRows').children.length) {
+        document.getElementById('planTitle').value = `برنامه امروز — ${getPersianDateOffset(0)}`;
+        loadDayToPlanner(state.activeDay);
+      }
+    }
+
+    loadState();
+    initUI();
+  </script>
+</body>
+</html>
